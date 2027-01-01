@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../agent.dart';
-import '../sessions.dart';
+import '../cli/sessions.dart';
 
 void check(bool value) {
   if (!value) throw StateError('Unexpected session result');

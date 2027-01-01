@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'desktop/lib/core.dart';
+import '../desktop/lib/core.dart';
 
 Map<String, File> skills(String root) {
   final base = Directory('$root/.agents/skills');

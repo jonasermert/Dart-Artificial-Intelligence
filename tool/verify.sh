@@ -49,7 +49,7 @@ dart tool/check_licenses.dart
 (cd tool/rag_index && dart pub get --enforce-lockfile && dart analyze && dart bin/test_persist.dart)
 dart tool/test_notices.dart
 dart pub get --offline || dart pub get
-dart analyze ./*.dart test/*.dart
+dart analyze ./*.dart cli/*.dart test/*.dart
 for file in check.dart integration.dart test/test_*.dart; do
   case "$file" in
     test/test_collection_workflow.dart)

@@ -1,8 +1,8 @@
 import 'dart:io';
 
 import '../check.dart' show check;
-import '../batch.dart';
-import '../workflow.dart';
+import '../cli/batch.dart';
+import '../cli/workflow.dart';
 
 Future<void> main() async {
   final dir = Directory.systemTemp.createTempSync();

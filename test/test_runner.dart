@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import '../check.dart' show check;
-import '../jobs.dart';
+import '../cli/jobs.dart';
 
 Future<void> main(List<String> args) async {
   final dir = Directory.systemTemp.createTempSync();

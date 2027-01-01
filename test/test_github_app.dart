@@ -1,4 +1,4 @@
-import '../github_app.dart';
+import '../cli/github_app.dart';
 
 void expect(bool ok) {
   if (!ok) throw StateError('Test fehlgeschlagen');

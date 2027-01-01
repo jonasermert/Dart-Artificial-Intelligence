@@ -3,7 +3,8 @@ WORKDIR /src
 COPY pubspec.yaml pubspec.lock ./
 RUN dart pub get --enforce-lockfile
 COPY packages/dart_evals/lib/ ./packages/dart_evals/lib/
-COPY eval_command.dart agent.dart flutter_ai.dart github_app.dart jobs.dart sessions.dart deployment.dart workflow.dart batch.dart ./
+COPY eval_command.dart agent.dart ./
+COPY cli/ ./cli/
 COPY desktop/lib/ ./desktop/lib/
 COPY LICENSE NOTICE THIRD_PARTY_LICENSES.md ./
 COPY tool/notices.dart ./tool/

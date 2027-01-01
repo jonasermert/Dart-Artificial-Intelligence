@@ -4,8 +4,8 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 
 import '../check.dart' show check;
-import '../deployment.dart';
-import '../jobs.dart';
+import '../cli/deployment.dart';
+import '../cli/jobs.dart';
 import '../desktop/lib/core.dart';
 
 void reject(void Function() work) {

@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:convert';
 
 import '../agent.dart';
-import '../sessions.dart';
+import '../cli/sessions.dart';
 
 void check(bool ok) {
   if (!ok) throw StateError('archive check failed');

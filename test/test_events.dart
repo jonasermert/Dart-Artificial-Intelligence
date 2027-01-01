@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../check.dart' show check;
-import '../workflow.dart';
+import '../cli/workflow.dart';
 
 Future<void> main() async {
   final dir = Directory.systemTemp.createTempSync();

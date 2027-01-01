@@ -4,7 +4,7 @@ import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:sqlite3/sqlite3.dart';
 
-import 'desktop/lib/core.dart';
+import '../desktop/lib/core.dart';
 
 const stateHelp = '''dai state backup PARENT
 dai state verify FOLDER

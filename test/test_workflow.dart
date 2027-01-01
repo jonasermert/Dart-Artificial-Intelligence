@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../check.dart' show check;
-import '../workflow.dart';
+import '../cli/workflow.dart';
 
 void reject(void Function() work) {
   try {

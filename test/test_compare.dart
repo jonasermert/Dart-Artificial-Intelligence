@@ -1,4 +1,4 @@
-import '../batch.dart';
+import '../cli/batch.dart';
 import '../check.dart' show check;
 
 void main() {

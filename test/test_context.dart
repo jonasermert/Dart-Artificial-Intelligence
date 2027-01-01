@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import '../agent.dart';
-import '../sessions.dart';
+import '../cli/sessions.dart';
 
 void check(bool ok) {
   if (!ok) throw StateError('context mismatch');

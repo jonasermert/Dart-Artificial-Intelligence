@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:convert';
 
-import '../batch.dart';
-import '../workflow.dart';
+import '../cli/batch.dart';
+import '../cli/workflow.dart';
 import '../check.dart' show check;
 
 Future<void> main() async {

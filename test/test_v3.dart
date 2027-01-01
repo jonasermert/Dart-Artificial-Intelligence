@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import '../agent.dart';
 import '../check.dart' show check;
-import '../jobs.dart';
+import '../cli/jobs.dart';
 
 Future<void> main() async {
   final dir = Directory.systemTemp.createTempSync();
