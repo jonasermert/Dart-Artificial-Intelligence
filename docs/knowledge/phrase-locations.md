@@ -15,4 +15,4 @@ The example returns `{"found":true,"leftLine":1,"rightLine":1}`. Open the files 
 - The result contains no filenames, text or word identifiers. The command arguments still contain filenames and may be recorded in shell history.
 - Use exact listed filenames. The command validates the collection and limits the selected pair to 250,000 words combined. No model or external service is involved.
 
-Run `dart test/test_word_triples.dart` for the standalone scanner checks and `dart test/test_overlap.dart` for command integration.
+Run `dart test/knowledge/test_word_triples.dart` for the standalone scanner checks and `dart test/knowledge/test_overlap.dart` for command integration.

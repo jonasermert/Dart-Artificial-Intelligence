@@ -528,7 +528,7 @@ In Knowledge, enter an agenda directory with `windows.json` and choose **Time pl
 
 ### 80.0 · package the offline planner and test upgrades from 70
 
-Run `dart test/test_planner.dart` and `dart test/cli/test_planner_cli.dart dart agent.dart` to verify planning, exports and prompt compatibility. The extension smoke test checks effort totals.
+Run `dart test/planning/test_planner.dart` and `dart test/cli/test_planner_cli.dart dart agent.dart` to verify planning, exports and prompt compatibility. The extension smoke test checks effort totals.
 
 ## Offline session journal · 81–90
 
@@ -583,7 +583,7 @@ Open Knowledge and choose **Session handoff** for a journal directory. Editing e
 
 ### 90.0 · package the session journal and verify v80 upgrades
 
-Use `dart test/test_journal.dart` and `dart test/cli/test_journal_cli.dart dart agent.dart` to check session parsing and boundaries. The English session log records the merge, implementation decisions, verification and outstanding native checks.
+Use `dart test/planning/test_journal.dart` and `dart test/cli/test_journal_cli.dart dart agent.dart` to check session parsing and boundaries. The English session log records the merge, implementation decisions, verification and outstanding native checks.
 
 ## Journal authoring and portable copies · 91–100
 
@@ -638,7 +638,7 @@ Use **Privacy review** in Knowledge or `dai capture review DIRECTORY`. Results i
 
 ### 100.0 · package journal capture and verify the v90 migration
 
-Run `dart test/test_capture.dart` and `dart test/cli/test_capture_cli.dart dart agent.dart` to check draft handling and verified exports. The updated project journal records local checks, outstanding limitations and the v90 merge.
+Run `dart test/planning/test_capture.dart` and `dart test/cli/test_capture_cli.dart dart agent.dart` to check draft handling and verified exports. The updated project journal records local checks, outstanding limitations and the v90 merge.
 
 ## Document comparisons · 101–110
 
@@ -693,7 +693,7 @@ Knowledge now accepts an earlier directory for **Compare offline**. Changing eit
 
 ### 110.0 · package document comparison and verify v100 upgrades
 
-Run `dart test/test_changes.dart` and `dart test/cli/test_changes_cli.dart dart agent.dart` to exercise line comparisons and approval checks. The project journal includes local verification and outstanding limitations.
+Run `dart test/knowledge/test_changes.dart` and `dart test/cli/test_changes_cli.dart dart agent.dart` to exercise line comparisons and approval checks. The project journal includes local verification and outstanding limitations.
 
 ## 111–120 · Offline Markdown navigation
 

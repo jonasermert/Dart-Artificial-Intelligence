@@ -38,8 +38,8 @@ MCP roots describe the workspace without enforcing isolation. Approved server to
 Run these checks from the dai repository root.
 
 ```sh
-dart test/test_flutter_ai.dart
-dart test/test_flutter_ai.dart mcp-server
+dart test/integrations/test_flutter_ai.dart
+dart test/integrations/test_flutter_ai.dart mcp-server
 ```
 
 The second command starts the real SDK server in a temporary project, lists tools and invokes `analyze_files`. If startup fails, check your stable Dart version and access to pub.dev.

@@ -17,4 +17,4 @@ flutter pub get
 flutter test test/overlap_test.dart
 ```
 
-The standalone parsing and summary test can be run at the repository root with `dart test/test_overlap_summary.dart`.
+The standalone parsing and summary test can be run at the repository root with `dart test/knowledge/test_overlap_summary.dart`.

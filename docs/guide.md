@@ -728,19 +728,19 @@ dart pub get
 dart analyze agent.dart cli test
 dart test/check.dart
 dart test/integration.dart
-dart test/test_v3.dart
-dart test/test_github_app.dart
-dart test/test_flutter_ai.dart
+dart test/sessions/test_v3.dart
+dart test/integrations/test_github_app.dart
+dart test/integrations/test_flutter_ai.dart
 ```
 
 | Command | What it covers |
 |---|---|
 | `sh tool/verify.sh --sdk-only` | Offline checks on macOS or Linux with a Dart SDK and system SQLite. Runs six overlap and word tests, profile validation, incremental indexing, process and HTTP fixtures, SQLite checks and the compiled SDK indexer. Skips Pub, Flutter, Docker and live models. |
 | `sh tool/verify.sh --sdk-only --repository` | Also requires a Git checkout. Reuses the compiled indexer for a loopback test of retries and cache reuse, then compares standard and adaptive retrieval offline on the committed development and holdout corpus. Keep HEAD unchanged during the run. |
-| `dart test/test_profiles.dart --sdk-only` | Check profile defaults, schema, file type, UTF-8 and the 16 KiB limit. Omit the flag to also exercise CLI previews after resolving dependencies. |
+| `dart test/sessions/test_profiles.dart --sdk-only` | Check profile defaults, schema, file type, UTF-8 and the 16 KiB limit. Omit the flag to also exercise CLI previews after resolving dependencies. |
 | `sh tool/verify.sh` | CLI tests, available worker checks, Flutter analysis and widget tests, Marketplace fixtures and image checks |
 | `sh test/packaging/test_gh.sh` | Local extension install, argument handling, update and removal in an isolated home |
-| `dart test/test_flutter_ai.dart mcp-server` | Optional live Dart MCP server discovery and analysis of a temporary project |
+| `dart test/integrations/test_flutter_ai.dart mcp-server` | Optional live Dart MCP server discovery and analysis of a temporary project |
 | `sh test/packaging/test_upgrade.sh /path/to/previous` | Install a trusted 4.7, 5.0, 6.0, 7.0, 12.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0 or 130.0 checkout in an isolated home, update the extension against a database copy and verify recovery |
 | `sh test/packaging/test_compose.sh` | Validate host, model and runner configurations without starting services |
 | `sh test/packaging/test_staged_runtime.sh` | Check the staged Linux libraries and run a native SQLite probe without Docker or Pub. See [Debian prerequisites](release/docker.md#check-the-runtime-libraries-without-docker). |
@@ -776,7 +776,7 @@ Follow the [release checklist](versions/v5.md) before distribution. The [manual 
 | [site](../site) | Static product preview. Open `site/index.html` locally. |
 | [marketplace](../marketplace) | Private listing draft, assets, event inbox and release checks |
 | [tool](../tool) | [Checks](../tool/checks/), [packaging](../tool/packaging/), [retrieval](../tool/retrieval/) and [fixtures](../tool/fixtures/) |
-| [test](../test/) | Core checks and separate CLI, delivery, retrieval and packaging suites |
+| [test](../test/) | [Test suites by topic](README.md#test-suites) and shared checks |
 | [docs](README.md) | Guides by topic and version |
 
 ## Model evaluation and SQLite history

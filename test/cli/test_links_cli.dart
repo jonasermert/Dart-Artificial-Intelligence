@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../test_prompt.dart' show check;
+import '../prompts/test_prompt.dart' show check;
 
 Future<void> main(List<String> args) async {
   const a = 'examples/links/before', b = 'examples/links/after';

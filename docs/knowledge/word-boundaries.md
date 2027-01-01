@@ -7,9 +7,9 @@ For example, the single Hindi word `किताब` does not count as a three-w
 Try the checks from the repository root:
 
 ```sh
-dart test/test_word_marks.dart
+dart test/knowledge/test_word_marks.dart
 dart compile exe agent.dart -o dai-check
-dart test/test_collection_workflow.dart ./dai-check
+dart test/knowledge/test_collection_workflow.dart ./dai-check
 ```
 
 These checks include Arabic and Thai text, detached marks, numeric tokens with marks, line locations, accented words and Persian and Indic join controls. Punctuation still separates words. The scanner lowercases text but does not perform Unicode normalization, full case folding or dictionary-based segmentation. Visually identical composed and decomposed strings can therefore compare differently. Languages without explicit word boundaries may require a separate tokenizer.
@@ -24,6 +24,6 @@ These checks include Arabic and Thai text, detached marks, numeric tokens with m
 
 A passage contains at most 600 UTF-16 units. If a normal word would cross the window boundary, the scanner starts the next passage at that word. It preserves the original one-based line and zero-based UTF-16 offset and never splits a surrogate pair. A word longer than 600 units cannot become a whole search term inside a passage; its fragments are not scored as terms. A literal substring can still match a fragment, and literal phrases crossing passage boundaries can be missed.
 
-Run `dart test/test_search_boundaries.dart` to check accented, Indic and supplementary-plane characters near the window boundary. Previously saved evidence may select different passages after this change; generate a new preview and review its digest before approval.
+Run `dart test/knowledge/test_search_boundaries.dart` to check accented, Indic and supplementary-plane characters near the window boundary. Previously saved evidence may select different passages after this change; generate a new preview and review its digest before approval.
 
 No collection files are changed by these operations.

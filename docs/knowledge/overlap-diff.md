@@ -34,4 +34,4 @@ Each list is sorted by the two filenames. The `before` and `after` observations 
 
 Check `addedFiles`, `removedFiles`, `tooShortBefore` and `tooShortAfter` before interpreting a change. Matching uses exact case-sensitive names, so renaming a file can resolve one pair and create another. Reports omit document text but expose filenames. Review them before sharing.
 
-Run `dart test/test_overlap_changes.dart` for the standalone comparison checks and `dart test/test_overlap.dart` for command integration with dependencies installed.
+Run `dart test/knowledge/test_overlap_changes.dart` for the standalone comparison checks and `dart test/knowledge/test_overlap.dart` for command integration with dependencies installed.

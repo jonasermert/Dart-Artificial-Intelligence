@@ -15,4 +15,22 @@ Start with the [user guide](guide.md) for installation, sample commands and trou
 
 Run commands from the repository root. Start with `sh tool/verify.sh --sdk-only` for checks that use the Dart SDK alone. See the [testing guide](guide.md#testing-and-packaging) for the full setup.
 
-The [test directory](../test/) contains the core scripts and separate suites for [CLI commands](../test/cli/), [delivery](../test/delivery/), [retrieval](../test/retrieval/) and [packaging](../test/packaging/). The [indexer test](../tool/rag_index/test/) runs inside its own Dart package.
+### Test suites
+
+The [test directory](../test/) keeps shared helpers and entry points at the top level. Run individual scripts from the repository root, for example `dart test/knowledge/test_links.dart`. Some suites need additional arguments, a compiled CLI or external services.
+
+| Suite | Coverage |
+| --- | --- |
+| [Core](../test/core/) | Edits, previews, deployment and job execution |
+| [Sessions](../test/sessions/) | Profiles, history, context and migration |
+| [Integrations](../test/integrations/) | Flutter AI, Ollama, GitHub Apps and access revocation |
+| [Prompts](../test/prompts/) | Templates and prompt batches |
+| [Planning](../test/planning/) | Agenda, capture, journal and planner |
+| [Knowledge](../test/knowledge/) | Collections, search, link repair and document overlap |
+| [Workflows](../test/workflows/) | Execution, checkpoints, budgets and evaluation |
+| [CLI](../test/cli/) | Command-line behavior |
+| [Delivery](../test/delivery/) | Workers, patches and publication checks |
+| [Retrieval](../test/retrieval/) | Indexing, ranking and retrieval services |
+| [Packaging](../test/packaging/) | Release artifacts, Docker and installation |
+
+The [indexer test](../tool/rag_index/test/) runs inside its own Dart package.

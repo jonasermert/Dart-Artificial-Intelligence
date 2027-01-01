@@ -8,18 +8,18 @@ From the repository root with dependencies installed:
 
 ```sh
 dart pub get
-dart analyze agent.dart desktop/lib/knowledge.dart desktop/lib/word_triples.dart test/test_collection_workflow.dart
+dart analyze agent.dart desktop/lib/knowledge.dart desktop/lib/word_triples.dart test/knowledge/test_collection_workflow.dart
 dart compile exe agent.dart -o dai-check
-dart test/test_collection_workflow.dart ./dai-check
-dart test/test_knowledge.dart
-dart test/test_overlap.dart
-dart test/test_word_triples.dart
-dart test/test_word_marks.dart
-dart test/test_search_boundaries.dart
-dart test/test_overlap_groups.dart
-dart test/test_overlap_changes.dart
-dart test/test_overlap_markdown.dart
-dart test/test_overlap_summary.dart
+dart test/knowledge/test_collection_workflow.dart ./dai-check
+dart test/knowledge/test_knowledge.dart
+dart test/knowledge/test_overlap.dart
+dart test/knowledge/test_word_triples.dart
+dart test/knowledge/test_word_marks.dart
+dart test/knowledge/test_search_boundaries.dart
+dart test/knowledge/test_overlap_groups.dart
+dart test/knowledge/test_overlap_changes.dart
+dart test/knowledge/test_overlap_markdown.dart
+dart test/knowledge/test_overlap_summary.dart
 ```
 
 The workflow test invokes the executable 60 times on Linux on temporary fixtures. It covers multilingual content, combining marks, exact lexical search, evidence previews, repeated terms, all six collection overlap commands, redaction, invalid input and read-only behavior.
@@ -189,8 +189,8 @@ Overlap and coverage share a read-only index across documents with exactly equal
 For example, put `alpha beta gamma alpha beta` in one listed file and `BETA, GAMMA ALPHA BETA GAMMA ALPHA` in another. Both contain the same three distinct triples. Compare them with `dai kb overlap DIRECTORY 100`. The pair scores 100 percent and reports `identicalBytes: false`. Use `dai kb locate` with the two filenames to see where the first shared phrase occurs in each original file. Each manifest entry still counts its own words toward the collection limit.
 
 ```sh
-dart test/test_word_triples.dart
-dart test/test_collection_workflow.dart ./dai-candidate
+dart test/knowledge/test_word_triples.dart
+dart test/knowledge/test_collection_workflow.dart ./dai-candidate
 dart tool/retrieval/compare_collection_builds.dart ./dai-baseline ./dai-candidate 70
 ```
 

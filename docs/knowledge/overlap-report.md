@@ -26,4 +26,4 @@ If a collection cannot be opened, the command exits unsuccessfully and produces 
 
 The result is suitable for review before sharing. File counts, matching patterns and exact duplicate indicators may still be sensitive. This report does not guarantee anonymization. It reads the collection without modifying it. The existing limits of 64 files and 250,000 words apply.
 
-Run `dart test/test_overlap_markdown.dart` for standalone renderer checks and `dart test/test_overlap.dart` for command integration with dependencies installed.
+Run `dart test/knowledge/test_overlap_markdown.dart` for standalone renderer checks and `dart test/knowledge/test_overlap.dart` for command integration with dependencies installed.

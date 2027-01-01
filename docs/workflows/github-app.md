@@ -35,7 +35,7 @@ Each invocation that needs access starts a fresh device authorization, independe
 
 ## Verify the private pilot
 
-1. Run `dart test/test_github_app.dart` from the repository root. Mock tests cover denial, expiration, polling delays, pagination and inaccessible repositories.
+1. Run `dart test/integrations/test_github_app.dart` from the repository root. Mock tests cover denial, expiration, polling delays, pagination and inaccessible repositories.
 2. Create two test repositories and grant access to one. Compare the listing with an explicit request for each repository. Remove the grant and repeat.
 3. Launch the desktop app with the client ID in its environment and open the GitHub project selector. Check that the same repository restrictions apply.
 4. Revoke the installation and user authorization separately in GitHub settings. Before adding persistent sign-in, plan for OS keychain storage, expiration and revocation.

@@ -28,4 +28,4 @@ At 51 percent all three files become isolated. The threshold is inclusive and ac
 
 Each indirect pair gets one shortest path, with filename order breaking ties. Direct pairs do not need a path search. In dense components, the search skips members with no later indirect destinations and stops once the required shortest paths have been discovered. A path does not imply matching meaning or justify deleting a document. The report omits source text but includes filenames. Review these before sharing. The existing limits of 64 files and 250,000 words apply.
 
-Run `dart test/test_overlap_groups.dart` for standalone graph checks (including complete and nearly complete 64-file graphs) and `dart test/test_overlap.dart` for command integration with dependencies installed.
+Run `dart test/knowledge/test_overlap_groups.dart` for standalone graph checks (including complete and nearly complete 64-file graphs) and `dart test/knowledge/test_overlap.dart` for command integration with dependencies installed.
