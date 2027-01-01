@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import '../check.dart' show check;
+import 'check.dart' show check;
 import '../cli/batch.dart';
 import '../cli/workflow.dart';
 

@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'desktop/lib/ollama_chat.dart';
-import 'desktop/lib/delivery_gate.dart';
-import 'desktop/lib/delivery_support.dart' show deliveryLimits;
+import '../desktop/lib/ollama_chat.dart';
+import '../desktop/lib/delivery_gate.dart';
+import '../desktop/lib/delivery_support.dart' show deliveryLimits;
 
-import 'packages/dart_evals/lib/dart_evals.dart';
+import '../packages/dart_evals/lib/dart_evals.dart';
 
 const usage = '''
 dai eval run CASES.json [--repeat N] [--record]

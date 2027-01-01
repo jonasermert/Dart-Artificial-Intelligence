@@ -2,7 +2,7 @@ import 'dart:io';
 import 'dart:convert';
 
 import '../agent.dart';
-import '../check.dart' show check;
+import 'check.dart' show check;
 import '../cli/jobs.dart';
 
 Future<void> main() async {

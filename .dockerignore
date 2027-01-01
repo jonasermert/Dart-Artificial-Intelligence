@@ -53,7 +53,7 @@ tool/**
 !desktop/lib/rag_models.dart
 !desktop/lib/rag_runtime.dart
 !desktop/lib/worker_runtime.dart
-!eval_command.dart
+!cli/eval_command.dart
 !packages/
 packages/**
 !packages/dart_evals/
@@ -61,6 +61,8 @@ packages/**
 !packages/dart_evals/lib/dart_evals.dart
 !LICENSE
 !NOTICE
-!THIRD_PARTY_LICENSES.md
+!docs/
+docs/**
+!docs/THIRD_PARTY_LICENSES.md
 !tool/runtime_manifest.sh
 !tool/runtime_sources.sh

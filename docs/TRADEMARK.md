@@ -5,7 +5,7 @@ origin of a fork and state compatibility accurately. When distributing a
 modified version, make its origin clear and avoid implying endorsement
 or an official release. A distinct name helps users find the right support.
 
-Section 6 of the [Apache License](LICENSE) covers trademarks and customary
+Section 6 of the [Apache License](../LICENSE) covers trademarks and customary
 references to the origin of the work. This document adds no conditions to
 the software license and makes no claim of trademark registration.
 

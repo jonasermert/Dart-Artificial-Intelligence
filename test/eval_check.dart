@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:convert';
 
-import 'eval_command.dart';
+import '../cli/eval_command.dart';
 
 Future<void> main() async {
   final dir = Directory.systemTemp.createTempSync();

@@ -4,7 +4,8 @@ import 'dart:io';
 void main() {
   final temp = Directory.systemTemp.createTempSync('dai-notices-');
   try {
-    for (final name in ['LICENSE', 'NOTICE', 'THIRD_PARTY_LICENSES.md']) {
+    Directory('${temp.path}/docs').createSync();
+    for (final name in ['LICENSE', 'NOTICE', 'docs/THIRD_PARTY_LICENSES.md']) {
       File(name).copySync('${temp.path}/$name');
     }
     Directory('${temp.path}/.dart_tool').createSync();
@@ -30,8 +31,8 @@ void main() {
     for (final entry in {
       'example.txt': 'terms',
       'example.NOTICE': 'credit',
-      for (final name in ['LICENSE', 'NOTICE', 'THIRD_PARTY_LICENSES.md'])
-        name: File(name).readAsStringSync(),
+      for (final name in ['LICENSE', 'NOTICE', 'docs/THIRD_PARTY_LICENSES.md'])
+        File(name).uri.pathSegments.last: File(name).readAsStringSync(),
     }.entries) {
       if (File('${temp.path}/out/${entry.key}').readAsStringSync() !=
           entry.value) {

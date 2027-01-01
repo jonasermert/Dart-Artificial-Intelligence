@@ -1,5 +1,5 @@
 import '../cli/batch.dart';
-import '../check.dart' show check;
+import 'check.dart' show check;
 
 void main() {
   final a = {

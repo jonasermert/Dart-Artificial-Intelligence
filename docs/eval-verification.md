@@ -3,8 +3,8 @@
 Start from a fresh checkout. Run these checks with the Dart SDK and Git.
 
 ```sh
-dart eval_check.dart
-dart eval_transport_check.dart --sdk-only
+dart test/eval_check.dart
+dart test/eval_transport_check.dart --sdk-only
 dart tool/test_delivery_gate.dart
 sh tool/verify.sh --sdk-only
 ```

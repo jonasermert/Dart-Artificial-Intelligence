@@ -700,7 +700,7 @@ Future<void> main() async {
 }
 ```
 
-For a real local request, remove `backend: fakeModel` and use an installed model name such as `qwen3:4b`. See [integration.dart](../integration.dart) for a loopback HTTP test and a working MCP subprocess.
+For a real local request, remove `backend: fakeModel` and use an installed model name such as `qwen3:4b`. See [integration.dart](../test/integration.dart) for a loopback HTTP test and a working MCP subprocess.
 
 ## Data and privacy
 
@@ -726,8 +726,8 @@ their respective projects.
 # Run the CLI checks from the repository root. Standalone scripts live in test/
 dart pub get
 dart analyze ./*.dart test/*.dart
-dart check.dart
-dart integration.dart
+dart test/check.dart
+dart test/integration.dart
 dart test/test_v3.dart
 dart test/test_github_app.dart
 dart test/test_flutter_ai.dart
@@ -784,8 +784,8 @@ HTTP server and temporary Git repositories. They need the Dart SDK and Git.
 They do not require Pub downloads, a running model or GitHub credentials.
 
 ```sh
-dart eval_check.dart
-dart eval_transport_check.dart --sdk-only
+dart test/eval_check.dart
+dart test/eval_transport_check.dart --sdk-only
 dart tool/test_delivery_gate.dart
 dart tool/test_worker_runtime.dart
 dart tool/test_feature_runtime.dart
@@ -793,8 +793,8 @@ dart tool/test_feature_runtime.dart
 sh tool/verify.sh --sdk-only
 ```
 
-With the host packages installed, run `dart eval_transport_check.dart` to test
-dispatch through `agent.dart`. The standalone `dart eval_command.dart` and
+With the host packages installed, run `dart test/eval_transport_check.dart` to test
+dispatch through `agent.dart`. The standalone `dart cli/eval_command.dart` and
 `dai eval` entry points share the same commands and tool-free Ollama transport.
 
 ### Record a baseline and independent answers
@@ -817,9 +817,9 @@ runs="$DAI_EVAL_DIR"
 echo "$runs"
 suite=packages/dart_evals/example/cases.json
 held=packages/dart_evals/example/review-cases.json
-OLLAMA_MODEL=your-baseline dart eval_command.dart run "$suite" --record > "$runs/baseline.json"
-dart eval_command.dart run "$held" --record > "$runs/held.json"
-dart eval_command.dart blind "$runs/held.json" > "$runs/human.json"
+OLLAMA_MODEL=your-baseline dart cli/eval_command.dart run "$suite" --record > "$runs/baseline.json"
+dart cli/eval_command.dart run "$held" --record > "$runs/held.json"
+dart cli/eval_command.dart blind "$runs/held.json" > "$runs/human.json"
 ```
 
 The [baseline suite](../packages/dart_evals/example/cases.json) and the separate
@@ -852,10 +852,10 @@ flowchart TD
 ```
 
 ```sh
-OLLAMA_MODEL="$DAI_JUDGE_MODEL" dart eval_command.dart review \
+OLLAMA_MODEL="$DAI_JUDGE_MODEL" dart cli/eval_command.dart review \
   "$runs/held.json" "$runs/human.json" > "$runs/reviewed.json"
-dart eval_command.dart calibrate "$runs/reviewed.json"
-dart eval_command.dart preflight
+dart cli/eval_command.dart calibrate "$runs/reviewed.json"
+dart cli/eval_command.dart preflight
 ```
 
 `review` validates all human decisions before contacting the judge.
@@ -868,11 +868,11 @@ specificity for false alarms. Model tags alone cannot prove independence.
 ### Compare runs and investigate regressions
 
 ```sh
-dart eval_command.dart run "$suite" --record > "$runs/current.json"
-dart eval_command.dart compare "$runs/baseline.json" "$runs/current.json"
-dart eval_command.dart benchmark "$runs/baseline.json" "$runs/current.json" 0.002 0.003
-dart eval_command.dart replay "$runs/current.json" > "$runs/replayed.json"
-OLLAMA_MODEL="$DAI_JUDGE_MODEL" dart eval_command.dart gate \
+dart cli/eval_command.dart run "$suite" --record > "$runs/current.json"
+dart cli/eval_command.dart compare "$runs/baseline.json" "$runs/current.json"
+dart cli/eval_command.dart benchmark "$runs/baseline.json" "$runs/current.json" 0.002 0.003
+dart cli/eval_command.dart replay "$runs/current.json" > "$runs/replayed.json"
+OLLAMA_MODEL="$DAI_JUDGE_MODEL" dart cli/eval_command.dart gate \
   "$runs/baseline.json" "$runs/current.json" "$runs/reviewed.json"
 ```
 
@@ -892,7 +892,7 @@ with `"human": false` and `"promote": true` in its review. Keep calibration
 cases separate. Inspect the exported prompts and rerun both models.
 
 ```sh
-dart eval_command.dart promote "$suite" "$runs/discovery.json" \
+dart cli/eval_command.dart promote "$suite" "$runs/discovery.json" \
   "$runs/discovery-review.json" > "$runs/expanded.json"
 ```
 

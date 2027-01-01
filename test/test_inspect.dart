@@ -1,5 +1,5 @@
 import '../cli/workflow.dart';
-import '../check.dart' show check;
+import 'check.dart' show check;
 
 void main() {
   final flow = Workflow.parse({

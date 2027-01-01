@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import '../cli/flutter_ai.dart';
-import '../check.dart' show check;
+import 'check.dart' show check;
 
 Future<void> main(List<String> args) async {
   final dir = Directory.systemTemp.createTempSync();

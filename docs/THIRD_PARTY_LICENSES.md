@@ -7,19 +7,19 @@ name/version pairs, including test dependencies. Review of the linked license
 texts found 38 BSD-3-Clause, three Apache-2.0 and two MIT entries. These terms
 allow inclusion alongside Apache-2.0 project code if their conditions are met.
 See [Apache licensing guidance](https://www.apache.org/legal/resolved.html)
-and [Apache-2.0 section 4](LICENSE). This inventory does not replace the
+and [Apache-2.0 section 4](../LICENSE). This inventory does not replace the
 original texts or establish the contents of a particular binary.
 
-- [CLI](pubspec.lock) and [automation](automation/pubspec.lock) resolve the
-  same eight hosted packages. [Marketplace](marketplace/pubspec.lock) uses
+- [CLI](../pubspec.lock) and [automation](../automation/pubspec.lock) resolve the
+  same eight hosted packages. [Marketplace](../marketplace/pubspec.lock) uses
   collection, crypto and typed_data.
-- [Desktop](desktop/pubspec.lock) uses cupertino_ui 1.1.8 and material_ui
-  1.14.0. [Dashboard](eval_dashboard/pubspec.lock) uses 1.1.1 and 1.5.0
+- [Desktop](../desktop/pubspec.lock) uses cupertino_ui 1.1.8 and material_ui
+  1.14.0. [Dashboard](../eval_dashboard/pubspec.lock) uses 1.1.1 and 1.5.0
   respectively. Both resolve the other entries in the first table.
-- The [local dart_evals package](packages/dart_evals/LICENSE) is first-party.
+- The [local dart_evals package](../packages/dart_evals/LICENSE) is first-party.
   The Flutter SDK supplies flutter, flutter_localizations, flutter_test and
   sky_engine. Their lockfile placeholders do not identify an SDK release.
-- The [RAG indexer](tool/rag_index/pubspec.lock) resolves 21 packages with
+- The [RAG indexer](../tool/rag_index/pubspec.lock) resolves 21 packages with
   Dart 3.14.4. Ten also appear in the first table at identical versions.
   The second table lists all additional versions. The archive license
   files contain 19 BSD-3-Clause texts and two MIT texts across the graph.
@@ -106,13 +106,13 @@ dart tool/notices.dart build/rag-notices --rag
    build places them under `/usr/share/doc/dai`. Both use
    `dart tool/notices.dart OUTPUT` after Pub resolution. Check for additional
    upstream attribution files and retain any required texts.
-4. Run the [Flutter artifact checks](docs/flutter-licenses.md) and retain
+4. Run the [Flutter artifact checks](flutter-licenses.md) and retain
    the generated licenses directory alongside Flutter notices. The IntelliJ
    plugin ZIP includes the project files. The IDE is a build input.
-5. The [dashboard WASM check](eval_dashboard/tool/setup_sqlite.dart) verifies
+5. The [dashboard WASM check](../eval_dashboard/tool/setup_sqlite.dart) verifies
    the source-built module against the reviewed digest. See the Flutter
    review for SQLite, the Dart bindings and the pinned WASI toolchain.
-6. Follow the [Debian runtime review and source export](docs/runtime-licenses.md)
+6. Follow the [Debian runtime review and source export](runtime-licenses.md)
    for each architecture. Match both manifests before distributing an image.
 7. Review separately supplied models, weights, datasets, embedding services,
    external tools and images under their own terms before bundling any of them.

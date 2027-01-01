@@ -31,7 +31,7 @@ void main() {
       throw StateError('Unexpected lockfile format in $root');
     }
   }
-  final inventory = File('THIRD_PARTY_LICENSES.md').readAsStringSync();
+  final inventory = File('docs/THIRD_PARTY_LICENSES.md').readAsStringSync();
   final listed = RegExp(
     r'^\| \[([^\]]+@[^\]]+)\]',
     multiLine: true,

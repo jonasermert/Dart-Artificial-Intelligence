@@ -6,8 +6,8 @@ Run from the source root. The CLI uses the standalone package by relative import
 
 ```sh
 dart pub get
-dart eval_check.dart
-dart eval_transport_check.dart
+dart test/eval_check.dart
+dart test/eval_transport_check.dart
 (cd packages/dart_evals && dart pub get && dart run test/check.dart)
 dart agent.dart eval --help
 ```
@@ -18,8 +18,8 @@ For a Dart SDK without the root Pub dependencies, run the shared evaluation
 entry point directly. Omit the `eval` prefix in this form.
 
 ```sh
-dart eval_command.dart --help
-dart eval_transport_check.dart --sdk-only
+dart cli/eval_command.dart --help
+dart test/eval_transport_check.dart --sdk-only
 dart tool/test_worker_runtime.dart
 dart tool/test_feature_runtime.dart
 ```
@@ -54,7 +54,7 @@ The SDK commands below also work as `dai eval` subcommands. The worksheet
 contains prompts, references and answers. Store it privately.
 
 ```sh
-dart eval_command.dart blind "$out/held-out.json" > "$out/human.json"
+dart cli/eval_command.dart blind "$out/held-out.json" > "$out/human.json"
 ```
 
 Replace every human null with a boolean. True means acceptable and false
@@ -63,14 +63,14 @@ command checks the source, IDs, attempt numbers and unchanged answer content
 before sending the recorded trials to the judge. Reordering rows is safe.
 
 ```sh
-OLLAMA_MODEL="$DAI_JUDGE_MODEL" dart eval_command.dart review \
+OLLAMA_MODEL="$DAI_JUDGE_MODEL" dart cli/eval_command.dart review \
   "$out/held-out.json" "$out/human.json" > "$out/reviewed.json"
-dart eval_command.dart calibrate "$out/reviewed.json"
+dart cli/eval_command.dart calibrate "$out/reviewed.json"
 ```
 
 For [autonomous delivery](autonomous.md#mandatory-publication-evaluation),
 place baseline.json and reviewed.json in the configured DAI_EVAL_DIR and run
-`dart eval_command.dart preflight`. It validates local recordings, coverage,
+`dart cli/eval_command.dart preflight`. It validates local recordings, coverage,
 agreement, configured model names and minimum evaluation capacity. It makes
 no inference requests and grants no approval. Leave additional capacity for
 workers, retries and every patch. A real publication repeats the validation.

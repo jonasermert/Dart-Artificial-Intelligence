@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../check.dart' show check;
+import '../test/check.dart' show check;
 
 Future<void> main(List<String> args) async {
   final dir = Directory.systemTemp.createTempSync();

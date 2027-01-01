@@ -6,8 +6,8 @@ void main(List<String> args) {
   final rag = args.length == 2 && args.last == '--rag';
   final dir = Directory(rag ? args.first : args.single)
     ..createSync(recursive: true);
-  for (final name in ['LICENSE', 'NOTICE', 'THIRD_PARTY_LICENSES.md']) {
-    File(name).copySync('${dir.path}/$name');
+  for (final name in ['LICENSE', 'NOTICE', 'docs/THIRD_PARTY_LICENSES.md']) {
+    File(name).copySync('${dir.path}/${File(name).uri.pathSegments.last}');
   }
   final sdk = File(Platform.resolvedExecutable).parent.parent;
   File('${sdk.path}/LICENSE').copySync('${dir.path}/dart.txt');

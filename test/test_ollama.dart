@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../agent.dart';
-import '../check.dart' show check;
+import 'check.dart' show check;
 
 Future<void> main(List<String> args) async {
   check(ollamaOrigin(null).port == 11434);

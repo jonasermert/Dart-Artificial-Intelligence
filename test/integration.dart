@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:convert';
 
-import 'agent.dart';
+import '../agent.dart';
 import 'check.dart' show check;
 
 Future<void> main(List<String> args) async {

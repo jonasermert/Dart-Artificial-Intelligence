@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../check.dart' show check;
+import '../test/check.dart' show check;
 
 /// Pass the native executable or an installed command prefix such as gh dai.
 Future<void> main(List<String> args) async {

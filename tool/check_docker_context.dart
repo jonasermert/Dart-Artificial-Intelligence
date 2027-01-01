@@ -64,7 +64,7 @@ void main() {
     'tool/notices.dart',
     'LICENSE',
     'NOTICE',
-    'THIRD_PARTY_LICENSES.md',
+    'docs/THIRD_PARTY_LICENSES.md',
     'tool/stage_runtime.sh',
     'tool/runtime_manifest.sh',
     'tool/runtime_sources.sh',

@@ -1,12 +1,12 @@
 import 'dart:convert';
 import 'dart:io';
 
-import 'tool/delivery_eval_fixture.dart';
+import '../tool/delivery_eval_fixture.dart';
 
 Future<void> main(List<String> args) async {
   final prefix = switch (args) {
     [] => ['agent.dart', 'eval'],
-    ['--sdk-only'] => ['eval_command.dart'],
+    ['--sdk-only'] => ['cli/eval_command.dart'],
     _ => throw ArgumentError('Expected --sdk-only or no flags'),
   };
   var approve = true;

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import '../check.dart' show check;
+import 'check.dart' show check;
 import '../cli/jobs.dart';
 
 Future<void> main(List<String> args) async {

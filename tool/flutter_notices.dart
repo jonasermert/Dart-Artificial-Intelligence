@@ -56,8 +56,9 @@ Future<void> main(List<String> args) async {
   }
 
   final files = <String, String>{
-    for (final name in ['LICENSE', 'NOTICE', 'THIRD_PARTY_LICENSES.md'])
+    for (final name in ['LICENSE', 'NOTICE'])
       name: name,
+    'THIRD_PARTY_LICENSES.md': 'docs/THIRD_PARTY_LICENSES.md',
     'Flutter.txt': '${sdk.path}/LICENSE',
     'Dart.txt': '$cache/dart-sdk/LICENSE',
     'Engine.txt': '$cache/pkg/sky_engine/LICENSE',

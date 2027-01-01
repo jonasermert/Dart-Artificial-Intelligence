@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../cli/batch.dart';
-import '../check.dart' show check;
+import 'check.dart' show check;
 
 Future<void> main() async {
   final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);

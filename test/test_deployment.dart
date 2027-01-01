@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 
-import '../check.dart' show check;
+import 'check.dart' show check;
 import '../cli/deployment.dart';
 import '../cli/jobs.dart';
 import '../desktop/lib/core.dart';

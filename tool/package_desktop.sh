@@ -29,7 +29,7 @@ asset="dai-desktop-$platform.tar.gz"
 assets=$(find "$base/$bundle" -type f -name NOTICES.Z -path "*/flutter_assets/NOTICES.Z" -print)
 test -f "$assets"
 dart tool/flutter_notices.dart desktop "$(dirname "$assets")"
-COPYFILE_DISABLE=1 tar -czf "$dest/$asset" LICENSE NOTICE THIRD_PARTY_LICENSES.md -C "$PWD/desktop/build" licenses -C "$PWD/$base" "$bundle"
+COPYFILE_DISABLE=1 tar -czf "$dest/$asset" LICENSE NOTICE -C "$PWD/docs" THIRD_PARTY_LICENSES.md -C "$PWD/desktop/build" licenses -C "$PWD/$base" "$bundle"
 (
   cd "$dest"
   tar -tzf "$asset" >/dev/null

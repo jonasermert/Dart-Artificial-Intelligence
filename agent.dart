@@ -2,7 +2,7 @@ import 'desktop/lib/project_memory.dart';
 import 'desktop/lib/delivery_support.dart';
 import 'desktop/lib/worker_runtime.dart';
 import 'desktop/lib/delivery.dart';
-import 'eval_command.dart' as evaluation;
+import 'cli/eval_command.dart' as evaluation;
 import 'desktop/lib/repair.dart';
 import 'desktop/lib/links.dart';
 import 'desktop/lib/changes.dart';

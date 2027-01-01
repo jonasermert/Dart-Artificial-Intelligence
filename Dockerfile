@@ -3,10 +3,11 @@ WORKDIR /src
 COPY pubspec.yaml pubspec.lock ./
 RUN dart pub get --enforce-lockfile
 COPY packages/dart_evals/lib/ ./packages/dart_evals/lib/
-COPY eval_command.dart agent.dart ./
+COPY agent.dart ./
 COPY cli/ ./cli/
 COPY desktop/lib/ ./desktop/lib/
-COPY LICENSE NOTICE THIRD_PARTY_LICENSES.md ./
+COPY LICENSE NOTICE ./
+COPY docs/THIRD_PARTY_LICENSES.md ./docs/
 COPY tool/notices.dart ./tool/
 RUN dart compile exe -DDAI_CONTAINER=true agent.dart -o /dai && dart tool/notices.dart /notices
 

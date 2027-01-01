@@ -1,6 +1,6 @@
 import '../cli/batch.dart';
 import '../cli/workflow.dart';
-import '../check.dart' show check;
+import 'check.dart' show check;
 
 Future<void> main() async {
   final flow = Workflow.read('examples/parallel.json');

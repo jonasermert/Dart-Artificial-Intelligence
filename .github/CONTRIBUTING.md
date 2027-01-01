@@ -22,5 +22,5 @@ version, license and redistribution obligations. Preserve existing attributions.
 
 Only submit work you have permission to contribute. Unless you explicitly
 state otherwise, intentional contributions submitted for inclusion are under
-[Apache-2.0](LICENSE), as described in section 5. Identify third-party material
+[Apache-2.0](../LICENSE), as described in section 5. Identify third-party material
 and its terms in your PR. Flag any exceptions before requesting a merge.

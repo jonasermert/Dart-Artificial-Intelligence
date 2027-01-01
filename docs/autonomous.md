@@ -78,7 +78,7 @@ include code review. A passing score on short answers alone cannot establish
 that the model can review patches. Use a judge distinct from the tester,
 builder and refiner. Names cannot establish that two models have different weights.
 
-Run `dart eval_command.dart preflight` from the source checkout or `dai eval preflight` from the host to check the files and call budget offline. See [blind review](evals.md#human-calibration) for a worksheet that hides judge decisions.
+Run `dart cli/eval_command.dart preflight` from the source checkout or `dai eval preflight` from the host to check the files and call budget offline. See [blind review](evals.md#human-calibration) for a worksheet that hides judge decisions.
 
 The host validates calibration and the minimum evaluation budget before making any model request.
 It reruns the baseline tasks with the active builder once per batch.

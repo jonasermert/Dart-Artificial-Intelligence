@@ -17,10 +17,10 @@ if [ "${1-}" = "--sdk-only" ]; then
     test/test_word_marks.dart test/test_word_triples.dart \
     tool/test_rag_refresh.dart tool/test_rag_process.dart \
     tool/test_rag_services.dart tool/test_system_sqlite.dart
-  dart analyze eval_check.dart eval_transport_check.dart eval_command.dart "$@" test/test_profiles.dart tool/build_sdk_index.dart tool/test_rag_models.dart
+  dart analyze test/eval_check.dart test/eval_transport_check.dart cli/eval_command.dart "$@" test/test_profiles.dart tool/build_sdk_index.dart tool/test_rag_models.dart
   dart test/test_profiles.dart --sdk-only
-  dart eval_check.dart
-  dart eval_transport_check.dart --sdk-only
+  dart test/eval_check.dart
+  dart test/eval_transport_check.dart --sdk-only
   for file do
     dart "$file"
   done
@@ -50,7 +50,7 @@ dart tool/check_licenses.dart
 dart tool/test_notices.dart
 dart pub get --offline || dart pub get
 dart analyze ./*.dart cli/*.dart test/*.dart
-for file in check.dart integration.dart test/test_*.dart; do
+for file in test/check.dart test/integration.dart test/test_*.dart; do
   case "$file" in
     test/test_collection_workflow.dart)
       (tmp=$(mktemp -d)
@@ -60,8 +60,8 @@ for file in check.dart integration.dart test/test_*.dart; do
     *) dart "$file" ;;
   esac
 done
-dart eval_check.dart
-dart eval_transport_check.dart
+dart test/eval_check.dart
+dart test/eval_transport_check.dart
 dart tool/test_delivery_gate.dart
 dart tool/test_discovery_runtime.dart
 dart tool/test_worker_runtime.dart

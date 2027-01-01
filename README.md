@@ -2,7 +2,7 @@
 
 **dai** is a local-first coding assistant for the terminal, Flutter desktop and IntelliJ IDEA. Search your notes offline, ask a local Ollama model about your code, or prepare a GitHub pull request for review.
 
-**Source preview · 132.0.0-dev.1** · [User guide](docs/guide.md) · [Changelog](CHANGELOG.md) · [Apache 2.0](LICENSE)
+**Source preview · 132.0.0-dev.1** · [User guide](docs/guide.md) · [Changelog](docs/CHANGELOG.md) · [Apache 2.0](LICENSE)
 
 ## Quick start
 
@@ -51,4 +51,4 @@ Run `dai` without a prompt for interactive chat. Type `/exit` to quit.
 
 The full Docker build, container tests and native macOS build, signing and notarization checks are still pending. See [release verification](docs/release-verification.md) before distributing binaries.
 
-[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security](SECURITY.md) · [NOTICE](NOTICE) · [Third-party licenses](THIRD_PARTY_LICENSES.md) · [Branding](TRADEMARK.md)
+[Contributing](.github/CONTRIBUTING.md) · [Code of conduct](.github/CODE_OF_CONDUCT.md) · [Security](.github/SECURITY.md) · [NOTICE](NOTICE) · [Third-party licenses](docs/THIRD_PARTY_LICENSES.md) · [Branding](docs/TRADEMARK.md)
