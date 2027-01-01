@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../tool/delivery_eval_fixture.dart';
+import '../tool/fixtures/delivery_eval_fixture.dart';
 
 Future<void> main(List<String> args) async {
   final prefix = switch (args) {

@@ -2,7 +2,7 @@
 
 **dai** is a local-first coding assistant for the terminal, Flutter desktop and IntelliJ IDEA. Search your notes offline, ask a local Ollama model about your code, or prepare a GitHub pull request for review.
 
-**Source preview · 132.0.0-dev.1** · [User guide](docs/guide.md) · [Changelog](docs/CHANGELOG.md) · [Apache 2.0](LICENSE)
+**Source preview · 132.0.0-dev.1** · [User guide](docs/guide.md) · [Documentation](docs/README.md) · [Changelog](docs/CHANGELOG.md) · [Apache 2.0](LICENSE)
 
 ## Quick start
 
@@ -40,15 +40,15 @@ Run `dai` without a prompt for interactive chat. Type `/exit` to quit.
 
 ## GitHub integration
 
-[Connect a GitHub App](docs/github-app.md) to inspect issues and pull requests in selected repositories. For [autonomous delivery](docs/autonomous.md), dai checks the model against a baseline, tests the patch in a sandbox and reviews the changes. A failed mandatory check blocks draft creation. A human reviews the draft before merge.
+[Connect a GitHub App](docs/workflows/github-app.md) to inspect issues and pull requests in selected repositories. For [autonomous delivery](docs/workflows/autonomous.md), dai checks the model against a baseline, tests the patch in a sandbox and reviews the changes. A failed mandatory check blocks draft creation. A human reviews the draft before merge.
 
 ## Explore the project
 
 - [Flutter desktop](docs/guide.md#desktop-and-intellij-idea) and [IntelliJ IDEA](intellij/README.md)
 - [File permissions](docs/guide.md#files-permissions-and-external-tools) and [data privacy](docs/guide.md#data-and-privacy)
-- [Model evaluation](docs/evals.md) and [dashboard](eval_dashboard/README.md)
-- [Docker setup](docs/docker.md) and [troubleshooting](docs/guide.md#troubleshooting)
+- [Model evaluation](docs/evaluation/evals.md) and [dashboard](eval_dashboard/README.md)
+- [Docker setup](docs/release/docker.md) and [troubleshooting](docs/guide.md#troubleshooting)
 
-The full Docker build, container tests and native macOS build, signing and notarization checks are still pending. See [release verification](docs/release-verification.md) before distributing binaries.
+The full Docker build, container tests and native macOS build, signing and notarization checks are still pending. See [release verification](docs/release/release-verification.md) before distributing binaries.
 
-[Contributing](.github/CONTRIBUTING.md) · [Code of conduct](.github/CODE_OF_CONDUCT.md) · [Security](.github/SECURITY.md) · [NOTICE](NOTICE) · [Third-party licenses](docs/THIRD_PARTY_LICENSES.md) · [Branding](docs/TRADEMARK.md)
+[Contributing](.github/CONTRIBUTING.md) · [Code of conduct](.github/CODE_OF_CONDUCT.md) · [Security](.github/SECURITY.md) · [NOTICE](NOTICE) · [Third-party licenses](docs/legal/THIRD_PARTY_LICENSES.md) · [Branding](docs/legal/TRADEMARK.md)

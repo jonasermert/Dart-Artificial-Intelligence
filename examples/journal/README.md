@@ -1,7 +1,7 @@
 # Sample journal
 
 The two fictional notes describe a text export feature. Use this folder to
-try the [journal commands](../../docs/v90.md) without sharing a real history.
+try the [journal commands](../../docs/versions/v90.md) without sharing a real history.
 
 To keep your own journal, copy the folder outside your checkout, replace the
 example notes and update the file list in `sources.json`. Use a date, a middle

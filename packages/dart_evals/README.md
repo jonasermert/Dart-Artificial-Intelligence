@@ -27,7 +27,7 @@ Recording is opt-in. With record enabled, protect the report like the source dat
 
 ## English
 
-[Deutsch](#deutsch) · [Agent CLI](../../docs/evals.md) · [Dashboard](../../eval_dashboard/README.md) · [Verification](../../docs/eval-verification.md)
+[Deutsch](#deutsch) · [Agent CLI](../../docs/evaluation/evals.md) · [Dashboard](../../eval_dashboard/README.md) · [Verification](../../docs/evaluation/eval-verification.md)
 
 ### Design
 
@@ -131,7 +131,7 @@ Bei der JSON-Regel steht die Referenz als Zeichenkette im Datensatz. Zusätzlich
 | Judge liefert kein JSON | Prüfe Modell und Ausgabeschema. Werte eine fehlerhafte Bewertung niemals als Freigabe. |
 | Recall ist null | Im bewerteten Ausschnitt fehlen tatsächlich fehlerhafte Fälle. Erweitere den Datensatz. |
 
-Weitere Beispiele findest du in der [CLI-Anleitung](../../docs/evals.md) und im [Dashboard-Handbuch](../../eval_dashboard/README.md).
+Weitere Beispiele findest du in der [CLI-Anleitung](../../docs/evaluation/evals.md) und im [Dashboard-Handbuch](../../eval_dashboard/README.md).
 
 ### Widersprüche erkennen
 

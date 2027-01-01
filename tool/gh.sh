@@ -37,7 +37,7 @@ dart pub get --offline || dart pub get
 dart compile exe agent.dart -o "$tmp/$name"
 "$tmp/$name" --version
 if [ "$mode" = package ]; then
-  dart tool/notices.dart "$tmp/notices"
+  dart tool/packaging/notices.dart "$tmp/notices"
   tar -czf "$tmp/$name.notices.tar.gz" -C "$tmp" notices
   mv "$tmp/$name.notices.tar.gz" "$dir/"
 fi

@@ -23,8 +23,10 @@ desktop/lib/**
 !desktop/lib/storage.dart
 !tool/
 tool/**
-!tool/stage_runtime.sh
-!tool/notices.dart
+!tool/packaging/
+tool/packaging/**
+!tool/packaging/stage_runtime.sh
+!tool/packaging/notices.dart
 !cli/deployment.dart
 !cli/workflow.dart
 !desktop/lib/workflow.dart
@@ -63,6 +65,8 @@ packages/**
 !NOTICE
 !docs/
 docs/**
-!docs/THIRD_PARTY_LICENSES.md
-!tool/runtime_manifest.sh
-!tool/runtime_sources.sh
+!docs/legal/
+docs/legal/**
+!docs/legal/THIRD_PARTY_LICENSES.md
+!tool/packaging/runtime_manifest.sh
+!tool/packaging/runtime_sources.sh

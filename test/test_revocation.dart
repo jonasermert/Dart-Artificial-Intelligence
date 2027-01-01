@@ -1,5 +1,5 @@
 import '../desktop/lib/github_client.dart';
-import '../tool/check_revocation.dart';
+import '../tool/checks/check_revocation.dart';
 
 Future<void> main() async {
   for (final mode in ['pass', 'missing', 'retained', 'valid', 'outage']) {

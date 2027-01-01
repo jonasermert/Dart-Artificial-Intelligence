@@ -7,19 +7,19 @@ COPY agent.dart ./
 COPY cli/ ./cli/
 COPY desktop/lib/ ./desktop/lib/
 COPY LICENSE NOTICE ./
-COPY docs/THIRD_PARTY_LICENSES.md ./docs/
-COPY tool/notices.dart ./tool/
-RUN dart compile exe -DDAI_CONTAINER=true agent.dart -o /dai && dart tool/notices.dart /notices
+COPY docs/legal/THIRD_PARTY_LICENSES.md ./docs/legal/
+COPY tool/packaging/notices.dart ./tool/packaging/
+RUN dart compile exe -DDAI_CONTAINER=true agent.dart -o /dai && dart tool/packaging/notices.dart /notices
 
 FROM debian:trixie-slim AS runtime
 ARG TARGETARCH
-COPY tool/stage_runtime.sh /stage.sh
-COPY tool/runtime_manifest.sh /manifest.sh
+COPY tool/packaging/stage_runtime.sh /stage.sh
+COPY tool/packaging/runtime_manifest.sh /manifest.sh
 RUN apt-get update && apt-get install -y --no-install-recommends libsqlite3-0 ca-certificates libgcc-s1 && \
     sh /stage.sh /rootfs "$TARGETARCH" && sh /manifest.sh /rootfs && chown -R 1000:1000 /rootfs/data
 
 FROM runtime AS source-fetch
-COPY tool/runtime_sources.sh /sources.sh
+COPY tool/packaging/runtime_sources.sh /sources.sh
 RUN sh /sources.sh
 
 FROM scratch AS runtime-sources

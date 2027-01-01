@@ -29,8 +29,8 @@
 | I want to… | Start here | What I need |
 |---|---|---|
 | Ask a question or work with local files | `dai` | Dart SDK to build, a running model for chat |
-| Preview a multi-step task | [Workflow guide](v8.md) | `dai workflow plan examples/brief.json` works offline |
-| Run the CLI in a Linux container | [Docker guide](docker.md) | Docker Engine or Docker Desktop with a host or containerized model for chat |
+| Preview a multi-step task | [Workflow guide](versions/v8.md) | `dai workflow plan examples/brief.json` works offline |
+| Run the CLI in a Linux container | [Docker guide](release/docker.md) | Docker Engine or Docker Desktop with a host or containerized model for chat |
 | Run the same assistant through GitHub CLI | `gh dai` | GitHub CLI and the local extension |
 | Pick a GitHub repository and inspect open work | `dai app open` | A configured GitHub App and device authorization |
 | Inspect a Flutter project | `dai --flutter` | Dart MCP server and a trusted project |
@@ -60,7 +60,7 @@ docker compose build dai
 docker compose run --rm dai --demo
 ```
 
-Follow the [Docker guide](docker.md) to connect to an existing Ollama server or start a separate model container with the `local` profile. Both options keep session data in a named volume. The optional `jobs` profile runs scheduled tasks. Use `dai jobs health` to check the runner and `dai state backup` to save messages and schedules before a migration.
+Follow the [Docker guide](release/docker.md) to connect to an existing Ollama server or start a separate model container with the `local` profile. Both options keep session data in a named volume. The optional `jobs` profile runs scheduled tasks. Use `dai jobs health` to check the runner and `dai state backup` to save messages and schedules before a migration.
 
 ### 2. Install the standalone command
 
@@ -95,21 +95,21 @@ gh dai --demo
 gh dai --session learning "Give me a short exercise on Dart streams."
 ```
 
-Use `sh tool/gh.sh update` after pulling new source. The extension has its own executable and shares the CLI's local database. See [installation and removal](v4.md) for paths and troubleshooting.
+Use `sh tool/gh.sh update` after pulling new source. The extension has its own executable and shares the CLI's local database. See [installation and removal](versions/v4.md) for paths and troubleshooting.
 
 ## Everyday workflows
 
-Start with the [Matt Pocock workflow](pocock.md) to clarify a feature, draft acceptance criteria, queue small issues and collect independent review evidence. Try `dai delivery next examples/pocock/queue.json` offline.
+Start with the [Matt Pocock workflow](workflows/pocock.md) to clarify a feature, draft acceptance criteria, queue small issues and collect independent review evidence. Try `dai delivery next examples/pocock/queue.json` offline.
 
-[Run autonomous delivery](autonomous.md) to implement queued Dart tasks in disposable Docker containers and optionally open draft pull requests with `dai delivery auto STATE.json CONFIG.json --publish`.
-Draft publication requires a [calibrated judge and evaluation baseline](autonomous.md#mandatory-publication-evaluation). Previews need neither.
-See [multi-file features](features.md) for a worked example with a shared rule, two entry points and two tests.
-Use [automatic discovery](discovery.md) to choose files from the pinned Git tree and coordinate moves, deletions and Pub changes.
+[Run autonomous delivery](workflows/autonomous.md) to implement queued Dart tasks in disposable Docker containers and optionally open draft pull requests with `dai delivery auto STATE.json CONFIG.json --publish`.
+Draft publication requires a [calibrated judge and evaluation baseline](workflows/autonomous.md#mandatory-publication-evaluation). Previews need neither.
+See [multi-file features](workflows/features.md) for a worked example with a shared rule, two entry points and two tests.
+Use [automatic discovery](workflows/discovery.md) to choose files from the pinned Git tree and coordinate moves, deletions and Pub changes.
 See [resumable delivery and adaptive code search](#resumable-delivery-and-adaptive-code-search) for checkpointing, project memory and paired benchmarks.
 
 ### Find similar documents offline
 
-Run `dai kb overlap examples/overlap 70` to find two versions of the same note. Five of seven distinct three-word phrases match. The report lists filenames and counts without quoting the notes. In **Knowledge**, choose **Find similar documents**. See the [overlap guide](v132.md) for the calculation and its limits.
+Run `dai kb overlap examples/overlap 70` to find two versions of the same note. Five of seven distinct three-word phrases match. The report lists filenames and counts without quoting the notes. In **Knowledge**, choose **Find similar documents**. See the [overlap guide](versions/v132.md) for the calculation and its limits.
 
 ### Repair a link in a new copy
 
@@ -120,7 +120,7 @@ dai repair suggest "$src" 2
 gh dai repair plan "$src" examples/links/repairs.json
 ```
 
-Choose **Knowledge → Suggest link fixes** to inspect candidates offline. Check each destination before approving a copy. The [repair guide](v130.md) covers review, saving and verification.
+Choose **Knowledge → Suggest link fixes** to inspect candidates offline. Check each destination before approving a copy. The [repair guide](versions/v130.md) covers review, saving and verification.
 
 ### Check a collection after moving a heading
 
@@ -131,7 +131,7 @@ dai links delta "$old" "$new"
 gh dai links unreachable "$new" index.md
 ```
 
-The example renames a heading and adds a link to a missing page. Select **Knowledge → Audit links** to see the locations offline. The [link guide](v120.md) explains the supported Markdown subset and how to check routes and incoming links.
+The example renames a heading and adds a link to a missing page. Select **Knowledge → Audit links** to see the locations offline. The [link guide](versions/v120.md) explains the supported Markdown subset and how to check routes and incoming links.
 
 ### Compare document versions
 
@@ -144,7 +144,7 @@ dai changes stats "$old" "$new"
 gh dai changes markdown "$old" "$new"
 ```
 
-In **Knowledge**, set the current and earlier directories and choose **Compare offline**. The [comparison guide](v110.md) covers line references, privacy checks and optional model review.
+In **Knowledge**, set the current and earlier directories and choose **Compare offline**. The [comparison guide](versions/v110.md) covers line references, privacy checks and optional model review.
 
 ### Create and review a session log
 
@@ -158,7 +158,7 @@ dai capture scan draft.md
 dai capture plan draft.md
 ```
 
-See the [capture guide](v100.md) for approval, extending a journal and verifying a copy. Choose **Knowledge → Privacy review** to check existing entries on desktop. Manual review remains necessary.
+See the [capture guide](versions/v100.md) for approval, extending a journal and verifying a copy. Choose **Knowledge → Privacy review** to check existing entries on desktop. Manual review remains necessary.
 
 ### Resume work from a session log
 
@@ -171,7 +171,7 @@ gh dai journal actions examples/journal
 dai journal handoff examples/journal
 ```
 
-The journal reads only the notes listed in its manifest. It never imports saved conversations automatically. See the [journal guide](v90.md) for the format, limits and batch workflow.
+The journal reads only the notes listed in its manifest. It never imports saved conversations automatically. See the [journal guide](versions/v90.md) for the format, limits and batch workflow.
 
 ### Fit tasks into a day
 
@@ -182,7 +182,7 @@ dai schedule markdown examples/agenda examples/agenda/windows.json
 gh dai schedule risks examples/agenda examples/agenda/windows.json
 ```
 
-On Flutter desktop choose **Knowledge → Time plan**. The [planning guide](v80.md) covers comparisons, calendar export and daily batches.
+On Flutter desktop choose **Knowledge → Time plan**. The [planning guide](versions/v80.md) covers comparisons, calendar export and daily batches.
 
 ### Turn Markdown checkboxes into a local agenda
 
@@ -194,7 +194,7 @@ dai agenda due examples/agenda 2027-01-09
 gh dai agenda tag examples/agenda study
 ```
 
-On Flutter desktop, open **Knowledge**, set the directory and choose **Open agenda**. See the [agenda guide](v70.md) for Markdown reports, calendar files and prompt batches.
+On Flutter desktop, open **Knowledge**, set the directory and choose **Open agenda**. See the [agenda guide](versions/v70.md) for Markdown reports, calendar files and prompt batches.
 
 ### Review multiple tasks before sending them
 
@@ -208,7 +208,7 @@ dai prompt batch duplicates "$p" "$b"
 dai prompt batch preview "$p" "$b" --max-requests 2
 ```
 
-Open **Prompt templates → Build fields → Preview batch** in Flutter desktop to inspect the same inputs locally. The [batch guide](v60.md) covers approved runs, partial failures and Markdown reports.
+Open **Prompt templates → Build fields → Preview batch** in Flutter desktop to inspect the same inputs locally. The [batch guide](versions/v60.md) covers approved runs, partial failures and Markdown reports.
 
 ### Reuse a prompt across projects
 
@@ -223,7 +223,7 @@ dai prompt check "$p" examples/prompts/cases.json
 dai prompt preview "$p" "$v"
 ```
 
-The example asks for a beginner lesson about rainbows. Edit the values to change the audience or topic. On Flutter desktop, open **Prompt templates**, choose **Build fields**, fill the inputs and select **Render offline**. See the [prompt guide](v50.md) for workflow export, local testing and approved model calls.
+The example asks for a beginner lesson about rainbows. Edit the values to change the audience or topic. On Flutter desktop, open **Prompt templates**, choose **Build fields**, fill the inputs and select **Render offline**. See the [prompt guide](versions/v50.md) for workflow export, local testing and approved model calls.
 
 ### Ask questions about a private collection
 
@@ -256,7 +256,7 @@ dai kb extracts examples/knowledge opens
 dai kb brief examples/knowledge opens
 ```
 
-Use **Offline brief** in the desktop Knowledge window to select and copy Markdown. To check a revised collection against the original, run `dai kb compare examples/knowledge UPDATED_DIRECTORY examples/retrieval.json`. A regression returns exit code 1. See the [40.0 preview notes](v40.md) for search limits and upgrade guidance.
+Use **Offline brief** in the desktop Knowledge window to select and copy Markdown. To check a revised collection against the original, run `dai kb compare examples/knowledge UPDATED_DIRECTORY examples/retrieval.json`. A regression returns exit code 1. See the [40.0 preview notes](versions/v40.md) for search limits and upgrade guidance.
 
 In Flutter desktop, select **Knowledge** and enter the directory containing [sources.json](../examples/knowledge/sources.json). Choose **Preview offline** before sending any excerpts. For custom workflows and portable exports, see the [knowledge guide](roadmap.md).
 
@@ -304,7 +304,7 @@ printf '%s\n' 'Friday works. Who will book the room?' | \
   dai workflow run examples/notes.json --stdin
 ```
 
-See the [workflow guide](v8.md) for the JSON format, input limits and Docker commands.
+See the [workflow guide](versions/v8.md) for the JSON format, input limits and Docker commands.
 
 ### Preview access before chatting
 
@@ -313,7 +313,7 @@ dai --plan --read-only --dir .
 dai --read-only --dir . "Summarize the README."
 ```
 
-The first command returns JSON without contacting a model. The second allows the clock and text browsing, disables processes and rejects persistent sessions. Your model can still see file contents. See [preview limits](v5.md).
+The first command returns JSON without contacting a model. The second allows the clock and text browsing, disables processes and rejects persistent sessions. Your model can still see file contents. See [preview limits](versions/v5.md).
 
 ### Reuse a review profile
 
@@ -322,7 +322,7 @@ dai --profile examples/review.json --dir . --plan
 dai --profile examples/review.json --dir . "Review the setup instructions."
 ```
 
-The [example](../examples/review.json) enables read-only access, streaming and team review. Change the target folder with `--dir` or override the local model with `--model`. The [profile reference](v5.md) lists all accepted settings.
+The [example](../examples/review.json) enables read-only access, streaming and team review. Change the target folder with `--dir` or override the local model with `--model`. The [profile reference](versions/v5.md) lists all accepted settings.
 
 ### Continue a conversation
 
@@ -334,7 +334,7 @@ dai --search "backpack"
 
 Named sessions persist across restarts. The model receives up to the last eight question-and-answer pairs. Choose fewer with `--context-turns 2` or omit previous messages with `--context-turns 0`. In interactive chat, `/context` previews the selection locally. Search returns up to 50 matching messages across saved sessions. Names accept 1–60 letters from the English alphabet, digits, underscores or hyphens.
 
-Inspect saved chats without starting a model. Listing displays only names and counts. Use [the session guide](v6.md) for output formats and limits.
+Inspect saved chats without starting a model. Listing displays only names and counts. Use [the session guide](versions/v6.md) for output formats and limits.
 
 ```bash
 dai sessions list
@@ -344,7 +344,7 @@ gh dai sessions list --json
 
 To try a different direction, run `dai sessions fork travel travel-budget` and continue with `dai --session travel-budget`. This copies the entire saved conversation into a fresh name. Resetting a conversation leaves other copies intact.
 
-To move one saved chat, run `dai sessions export travel .` in a private folder. The resulting archive is **unencrypted**. Follow [backup and restore](v6.md) to preview the destination and import without overwriting existing sessions.
+To move one saved chat, run `dai sessions export travel .` in a private folder. The resulting archive is **unencrypted**. Follow [backup and restore](versions/v6.md) to preview the destination and import without overwriting existing sessions.
 
 Use separate session names for unrelated repositories. A session follows its name across directories.
 
@@ -453,7 +453,7 @@ The example MCP configuration uses a local process over standard input and outpu
 
 ## Flutter AI
 
-Use the [Flutter AI guide](flutter-ai.md) to connect the Dart MCP server and install project skills. From a project with a `pubspec.yaml`, start with discovery.
+Use the [Flutter AI guide](workflows/flutter-ai.md) to connect the Dart MCP server and install project skills. From a project with a `pubspec.yaml`, start with discovery.
 
 ```bash
 dai flutter tools .
@@ -483,7 +483,7 @@ Three separate components use GitHub. Installing one does not automatically conf
 
 ### Connect a private installation
 
-Follow the [private registration guide](github-app.md) to enable device flow and read-only access. Replace both values with those of your test app.
+Follow the [private registration guide](workflows/github-app.md) to enable device flow and read-only access. Replace both values with those of your test app.
 
 ```bash
 export DAI_APP_CLIENT_ID="CLIENT_ID"
@@ -712,7 +712,7 @@ For a real local request, remove `backend: fakeModel` and use an installed model
 | GitHub App user token | Process memory | Close the client and revoke authorization on GitHub if needed. |
 | Model input | Selected model endpoint | Check your provider, session history, retrieved text and tool output before sharing. |
 
-The SQLite files are **unencrypted**. Prefer a dedicated operating-system account and encrypted storage for sensitive work. See the [data inventory and deletion checklist](privacy-review.md) before running a pilot.
+The SQLite files are **unencrypted**. Prefer a dedicated operating-system account and encrypted storage for sensitive work. See the [data inventory and deletion checklist](legal/privacy-review.md) before running a pilot.
 
 ## Testing and packaging
 
@@ -725,7 +725,7 @@ their respective projects.
 ```bash
 # Run the CLI checks from the repository root. Standalone scripts live in test/
 dart pub get
-dart analyze ./*.dart test/*.dart
+dart analyze agent.dart cli test
 dart test/check.dart
 dart test/integration.dart
 dart test/test_v3.dart
@@ -739,23 +739,23 @@ dart test/test_flutter_ai.dart
 | `sh tool/verify.sh --sdk-only --repository` | Also requires a Git checkout. Reuses the compiled indexer for a loopback test of retries and cache reuse, then compares standard and adaptive retrieval offline on the committed development and holdout corpus. Keep HEAD unchanged during the run. |
 | `dart test/test_profiles.dart --sdk-only` | Check profile defaults, schema, file type, UTF-8 and the 16 KiB limit. Omit the flag to also exercise CLI previews after resolving dependencies. |
 | `sh tool/verify.sh` | CLI tests, available worker checks, Flutter analysis and widget tests, Marketplace fixtures and image checks |
-| `sh tool/test_gh.sh` | Local extension install, argument handling, update and removal in an isolated home |
+| `sh test/packaging/test_gh.sh` | Local extension install, argument handling, update and removal in an isolated home |
 | `dart test/test_flutter_ai.dart mcp-server` | Optional live Dart MCP server discovery and analysis of a temporary project |
-| `sh tool/test_upgrade.sh /path/to/previous` | Install a trusted 4.7, 5.0, 6.0, 7.0, 12.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0 or 130.0 checkout in an isolated home, update the extension against a database copy and verify recovery |
-| `sh tool/test_compose.sh` | Validate host, model and runner configurations without starting services |
-| `sh tool/test_staged_runtime.sh` | Check the staged Linux libraries and run a native SQLite probe without Docker or Pub. See [Debian prerequisites](docker.md#check-the-runtime-libraries-without-docker). |
-| `sh tool/test_release_host.sh arm64 live` | Test a loaded image on a native Docker host, including migration, shutdown and chat. See the [7.0 release checks](v7.md) for prerequisites. |
-| `sh tool/package_desktop.sh` | Build and checksum a Linux x64 or Apple Silicon desktop archive after dependency setup |
+| `sh test/packaging/test_upgrade.sh /path/to/previous` | Install a trusted 4.7, 5.0, 6.0, 7.0, 12.0, 20.0, 30.0, 40.0, 50.0, 60.0, 70.0, 80.0, 90.0, 100.0, 110.0, 120.0 or 130.0 checkout in an isolated home, update the extension against a database copy and verify recovery |
+| `sh test/packaging/test_compose.sh` | Validate host, model and runner configurations without starting services |
+| `sh test/packaging/test_staged_runtime.sh` | Check the staged Linux libraries and run a native SQLite probe without Docker or Pub. See [Debian prerequisites](release/docker.md#check-the-runtime-libraries-without-docker). |
+| `sh test/packaging/test_release_host.sh arm64 live` | Test a loaded image on a native Docker host, including migration, shutdown and chat. See the [7.0 release checks](versions/v7.md) for prerequisites. |
+| `sh tool/packaging/package_desktop.sh` | Build and checksum a Linux x64 or Apple Silicon desktop archive after dependency setup |
 | `sh tool/package.sh` | Native CLI build, version comparison and SHA-256 verification |
 
-Follow the [release checklist](v5.md) before distribution. The [manual private build workflow](../.github/workflows/private-build.yml) targets Linux and macOS. Packages go under `build/private/`. The workflow does not publish releases or change repository visibility. Mock tests do not establish that a live provider, a real GitHub installation or a native IDE integration is working.
+Follow the [release checklist](versions/v5.md) before distribution. The [manual private build workflow](../.github/workflows/private-build.yml) targets Linux and macOS. Packages go under `build/private/`. The workflow does not publish releases or change repository visibility. Mock tests do not establish that a live provider, a real GitHub installation or a native IDE integration is working.
 
 ## Troubleshooting
 
 | Symptom | First check |
 |---|---|
 | `dai` is missing after installation | Run `"$HOME/.local/bin/dai" --version`. If it works, fix your shell's `PATH`. |
-| `gh dai` is unknown | Check `gh extension list`. Use [the local installation procedure](v4.md) from this checkout. |
+| `gh dai` is unknown | Check `gh extension list`. Use [the local installation procedure](versions/v4.md) from this checkout. |
 | The demo works but chat fails | Check `ollama list`, start Ollama and verify the selected model is available. |
 | An approval keeps failing | Use `j` at a German yes/no prompt. Avoid `--stdin` when interactive confirmation is required. |
 | SQLite cannot load | On Linux, check that `libsqlite3.so.0` is installed. On macOS, check the app's sandbox storage location. |
@@ -775,7 +775,9 @@ Follow the [release checklist](v5.md) before distribution. The [manual private b
 | [intellij](../intellij) | Java source and plugin build guide |
 | [site](../site) | Static product preview. Open `site/index.html` locally. |
 | [marketplace](../marketplace) | Private listing draft, assets, event inbox and release checks |
-| [tool](../tool) · [docs](../docs) | Setup scripts, verification, release planning and operator guides |
+| [tool](../tool) | [Checks](../tool/checks/), [packaging](../tool/packaging/), [retrieval](../tool/retrieval/) and [fixtures](../tool/fixtures/) |
+| [test](../test/) | Core checks and separate CLI, delivery, retrieval and packaging suites |
+| [docs](README.md) | Guides by topic and version |
 
 ## Model evaluation and SQLite history
 
@@ -786,9 +788,9 @@ They do not require Pub downloads, a running model or GitHub credentials.
 ```sh
 dart test/eval_check.dart
 dart test/eval_transport_check.dart --sdk-only
-dart tool/test_delivery_gate.dart
-dart tool/test_worker_runtime.dart
-dart tool/test_feature_runtime.dart
+dart test/delivery/test_delivery_gate.dart
+dart test/delivery/test_worker_runtime.dart
+dart test/delivery/test_feature_runtime.dart
 # Or run all SDK checks, including retries and retrieval
 sh tool/verify.sh --sdk-only
 ```
@@ -886,7 +888,7 @@ OLLAMA_MODEL="$DAI_JUDGE_MODEL" dart cli/eval_command.dart gate \
 
 For a deliberate prompt experiment, append `--allow-prompt-change` to
 `benchmark` or `gate`. Rules and references must still match. For
-[regression cases](evals.md#add-reviewed-failures-to-a-regression-suite),
+[regression cases](evaluation/evals.md#add-reviewed-failures-to-a-regression-suite),
 use a separate discovery recording. Mark only verified defective answers
 with `"human": false` and `"promote": true` in its review. Keep calibration
 cases separate. Inspect the exported prompts and rerun both models.
@@ -930,11 +932,11 @@ models. All GitHub operations in this test are simulated.
 
 ```sh
 docker image inspect dart:3.14.4-sdk
-dart tool/test_worker_runtime.dart --docker
-(unset DAI_MEMORY_DIR && dart tool/test_worker_runtime.dart --docker --live --gate)
+dart test/delivery/test_worker_runtime.dart --docker
+(unset DAI_MEMORY_DIR && dart test/delivery/test_worker_runtime.dart --docker --live --gate)
 ```
 
-For real delivery, first [prepare a trusted queue and configuration](autonomous.md).
+For real delivery, first [prepare a trusted queue and configuration](workflows/autonomous.md).
 Run from the target Git root with the compiled CLI, authenticated GitHub CLI
 and absolute paths to those private files. The last command **writes to GitHub**.
 
@@ -983,7 +985,7 @@ flowchart TD
   Report --> Judge[Blind review and calibration]
 ```
 
-Use [the walkthrough](evals.md) for recording, offline replay and reviewer calibration. Replays use the stored answer and run the grader again. A new model evaluation requires a fresh run.
+Use [the walkthrough](evaluation/evals.md) for recording, offline replay and reviewer calibration. Replays use the stored answer and run the grader again. A new model evaluation requires a fresh run.
 
 
 ## Resumable delivery and adaptive code search
@@ -999,7 +1001,7 @@ Use this workflow for a change that spans several Dart files. The example asks f
 | Search files and symbols with multiple clauses | `"rag": true, "adaptive": true` | Standard retrieval |
 | Critique results and correct queries | Adaptive retrieval | Up to two follow-ups |
 | Reuse project experience | `DAI_MEMORY_DIR` and `dai memory` | Disabled |
-| Measure quality changes | `dart tool/compare_retrieval.dart` | Offline |
+| Measure quality changes | `dart tool/retrieval/compare_retrieval.dart` | Offline |
 
 ### 1. Diagnose the delivery environment
 
@@ -1021,7 +1023,7 @@ The report contains `ready`, individual `checks` and effective `limits`. Exit co
 | Indexer or cache | Check the absolute binary and cache paths. The indexer check verifies execute permission without launching the binary. The cache check validates the path format. |
 | Reranker | If `DAI_RERANK_URL` is set, the doctor sends a GET request to `/health` on that origin. Check for HTTP 200 within five seconds. Redirects are rejected. No query or source is sent. |
 
-The doctor does not pull images, install models, execute tests or prove that inference works. For an inference probe with synthetic data use `dart tool/check_rag_services.dart pipeline` after configuring the model endpoints.
+The doctor does not pull images, install models, execute tests or prove that inference works. For an inference probe with synthetic data use `dart tool/checks/check_rag_services.dart pipeline` after configuring the model endpoints.
 
 ### 2. Create and resume a preview
 
@@ -1132,12 +1134,12 @@ export DAI_RAG_INDEXER="$HOME/.local/bin/dai-rag-index"
 export DAI_RAG_CACHE="$HOME/.cache/dai-index"
 export DAI_OLLAMA_URL=http://127.0.0.1:11434
 export DAI_EMBED_MODEL=embeddinggemma
-dart tool/build_sdk_index.dart "$DAI_RAG_INDEXER"
+dart tool/retrieval/build_sdk_index.dart "$DAI_RAG_INDEXER"
 ```
 
 The SDK helper requests outlines from the Dart analysis server. The package helper walks analyzer declarations. Both return names and source offsets for up to 512 symbols per file. After at least 96 bytes of source in a chunk, a new declaration starts another chunk. Long declarations can split at Unicode boundaries. Each embedding input includes the path and fits 1,536 UTF-8 bytes. The source window remains the first 4,000 Unicode code points. A normalized, length-weighted mean supplies one vector per file. Version 3 cache scopes rebuild embeddings once.
 
-The host searches files, then scores their declarations by symbol and body matches. A selected excerpt carries its original line number and symbol name. Files without outlines retain line-based excerpts. The [indexer guide](discovery.md) explains the alternative package build and endpoint data exposure.
+The host searches files, then scores their declarations by symbol and body matches. A selected excerpt carries its original line number and symbol name. Files without outlines retain line-based excerpts. The [indexer guide](workflows/discovery.md) explains the alternative package build and endpoint data exposure.
 
 ### 5. Decompose a task and search by hierarchy
 
@@ -1186,15 +1188,15 @@ Each repository has its own JSON file. A newer result replaces the same issue ID
 From the dart-agent checkout, first run the paired offline benchmark. The live variants send repository content to the configured endpoints. Use trusted services and set `DAI_RERANK_URL` only for a running cross-encoder.
 
 ```bash
-dart tool/compare_retrieval.dart > "$HOME/dai-offline.json"
+dart tool/retrieval/compare_retrieval.dart > "$HOME/dai-offline.json"
 
 # Optional live runs with the indexer and model settings from section 4
 export DAI_RERANK_URL=http://127.0.0.1:8080
-dart tool/compare_retrieval.dart --live-sdk > "$HOME/dai-live.json"
+dart tool/retrieval/compare_retrieval.dart --live-sdk > "$HOME/dai-live.json"
 
 # The delivery worker also needs the root Pub dependencies
 dart pub get
-dart tool/compare_retrieval.dart --live-worker > "$HOME/dai-worker.json"
+dart tool/retrieval/compare_retrieval.dart --live-worker > "$HOME/dai-worker.json"
 ```
 
 The evaluator runs both strategies on 10 development tasks and 5 separate holdout tasks over 16 pinned files. It checks the commit, ordered tasks, mode, corpus size and model names before comparing. The labels stay outside the model input. Each report includes per-suite changes and `adaptiveMinusStandard` deltas.
@@ -1210,14 +1212,14 @@ The evaluator runs both strategies on 10 development tasks and 5 separate holdou
 Both strategies must reach recall of 0.80 and MRR of 0.60 on each suite. An adaptive loss greater than five percentage points in either measure also fails the comparison. A failed gate returns exit code 1. Check the task-level changes before interpreting aggregate scores. Timing is descriptive because sequential runs share machine load and caches. Offline evaluation uses no model critiques or live embeddings. Use the fixture and live runs to check those paths separately.
 
 ```bash
-dart tool/test_delivery_support.dart
-dart tool/test_discovery_runtime.dart
-dart tool/test_outline.dart
-dart tool/test_project_memory.dart
+dart test/delivery/test_delivery_support.dart
+dart test/delivery/test_discovery_runtime.dart
+dart test/retrieval/test_outline.dart
+dart test/retrieval/test_project_memory.dart
 dart tool/verify_rag.dart --sdk
 ```
 
-The standalone verifier returns 2 if only optional checks were skipped. Run `dart tool/verify_rag.dart --sdk --docker --live` for a configured integration environment. The [full verification guide](discovery.md) explains package-backed runs, temporary Docker services and the separate comparison of indexer implementations.
+The standalone verifier returns 2 if only optional checks were skipped. Run `dart tool/verify_rag.dart --sdk --docker --live` for a configured integration environment. The [full verification guide](workflows/discovery.md) explains package-backed runs, temporary Docker services and the separate comparison of indexer implementations.
 
 #### One local run on Apple silicon
 
@@ -1228,8 +1230,8 @@ To check the compiled CLI and compare standard and adaptive search with both ind
 ```bash
 ollama pull embeddinggemma
 ollama pull qwen3:4b
-dart tool/local_rag.dart --start --require-apple-silicon --host-ollama --with-packages --compare \
+dart tool/retrieval/local_rag.dart --start --require-apple-silicon --host-ollama --with-packages --compare \
   > "$HOME/dai-live-comparison.json"
 ```
 
-This sends selected source excerpts to the local services. It starts a temporary reranker and uses the existing Ollama process. The package profile also compiles `agent.dart` and runs the binary with a temporary home. Verify `abi` is `macos_arm64` in each profile, then check `compile CLI` and `compiled CLI commands` in the package results. The `comparison development` and `comparison holdout` rows show adaptive minus standard within each profile. The separate `packageMinusSdk` section compares the standard runs across indexers. A successful comparison requires both absolute and relative quality checks to pass. See [local verification](discovery.md#compare-both-search-strategies-on-the-same-live-services) for alternatives.
+This sends selected source excerpts to the local services. It starts a temporary reranker and uses the existing Ollama process. The package profile also compiles `agent.dart` and runs the binary with a temporary home. Verify `abi` is `macos_arm64` in each profile, then check `compile CLI` and `compiled CLI commands` in the package results. The `comparison development` and `comparison holdout` rows show adaptive minus standard within each profile. The separate `packageMinusSdk` section compares the standard runs across indexers. A successful comparison requires both absolute and relative quality checks to pass. See [local verification](workflows/discovery.md#compare-both-search-strategies-on-the-same-live-services) for alternatives.

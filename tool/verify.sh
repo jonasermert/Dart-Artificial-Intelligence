@@ -12,12 +12,12 @@ if [ "${1-}" = "--sdk-only" ]; then
     exit 64
   fi
   # Keep the working directory at the root for examples/ and SDK build inputs.
-  set -- tool/test_notices.dart tool/check_licenses.dart tool/check_docker_context.dart tool/test_delivery_gate.dart tool/test_worker_runtime.dart tool/test_worker_retries.dart tool/test_feature_runtime.dart test/test_overlap_changes.dart test/test_overlap_groups.dart \
+  set -- test/packaging/test_notices.dart tool/checks/check_licenses.dart tool/checks/check_docker_context.dart test/delivery/test_delivery_gate.dart test/delivery/test_worker_runtime.dart test/delivery/test_worker_retries.dart test/delivery/test_feature_runtime.dart test/test_overlap_changes.dart test/test_overlap_groups.dart \
     test/test_overlap_markdown.dart test/test_overlap_summary.dart \
     test/test_word_marks.dart test/test_word_triples.dart \
-    tool/test_rag_refresh.dart tool/test_rag_process.dart \
-    tool/test_rag_services.dart tool/test_system_sqlite.dart
-  dart analyze test/eval_check.dart test/eval_transport_check.dart cli/eval_command.dart "$@" test/test_profiles.dart tool/build_sdk_index.dart tool/test_rag_models.dart
+    test/retrieval/test_rag_refresh.dart test/retrieval/test_rag_process.dart \
+    test/retrieval/test_rag_services.dart test/retrieval/test_system_sqlite.dart
+  dart analyze test/eval_check.dart test/eval_transport_check.dart cli/eval_command.dart "$@" test/test_profiles.dart tool/retrieval/build_sdk_index.dart test/retrieval/test_rag_models.dart
   dart test/test_profiles.dart --sdk-only
   dart test/eval_check.dart
   dart test/eval_transport_check.dart --sdk-only
@@ -26,12 +26,12 @@ if [ "${1-}" = "--sdk-only" ]; then
   done
   tmp=$(mktemp -d)
   trap 'rm -f "$tmp/rag-index"; rmdir "$tmp"' EXIT
-  dart tool/build_sdk_index.dart "$tmp/rag-index"
-  dart tool/test_rag_models.dart "$tmp/rag-index"
+  dart tool/retrieval/build_sdk_index.dart "$tmp/rag-index"
+  dart test/retrieval/test_rag_models.dart "$tmp/rag-index"
   if [ "$repository" = true ]; then
-    dart analyze tool/test_sdk_repository.dart tool/compare_retrieval.dart
-    dart tool/test_sdk_repository.dart "$tmp/rag-index"
-    dart tool/compare_retrieval.dart
+    dart analyze test/retrieval/test_sdk_repository.dart tool/retrieval/compare_retrieval.dart
+    dart test/retrieval/test_sdk_repository.dart "$tmp/rag-index"
+    dart tool/retrieval/compare_retrieval.dart
     if [ "$head" != "$(git rev-parse --verify HEAD)" ]; then
       echo "Repository HEAD changed during verification" >&2
       exit 1
@@ -44,12 +44,12 @@ if [ "$#" -ne 0 ]; then
   echo "Usage: sh tool/verify.sh [--sdk-only [--repository]]" >&2
   exit 64
 fi
-dart tool/check_docker_context.dart
-dart tool/check_licenses.dart
-(cd tool/rag_index && dart pub get --enforce-lockfile && dart analyze && dart bin/test_persist.dart)
-dart tool/test_notices.dart
+dart tool/checks/check_docker_context.dart
+dart tool/checks/check_licenses.dart
+(cd tool/rag_index && dart pub get --enforce-lockfile && dart analyze && dart test/test_persist.dart)
+dart test/packaging/test_notices.dart
 dart pub get --offline || dart pub get
-dart analyze ./*.dart cli/*.dart test/*.dart
+dart analyze agent.dart cli test
 for file in test/check.dart test/integration.dart test/test_*.dart; do
   case "$file" in
     test/test_collection_workflow.dart)
@@ -62,10 +62,10 @@ for file in test/check.dart test/integration.dart test/test_*.dart; do
 done
 dart test/eval_check.dart
 dart test/eval_transport_check.dart
-dart tool/test_delivery_gate.dart
-dart tool/test_discovery_runtime.dart
-dart tool/test_worker_runtime.dart
-dart tool/test_feature_runtime.dart
+dart test/delivery/test_delivery_gate.dart
+dart test/delivery/test_discovery_runtime.dart
+dart test/delivery/test_worker_runtime.dart
+dart test/delivery/test_feature_runtime.dart
 (cd packages/dart_evals
  dart pub get --offline
  dart analyze

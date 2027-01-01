@@ -3,9 +3,9 @@ import 'dart:convert';
 import 'dart:ffi' show Abi;
 import 'dart:io';
 
-import 'docker_readiness.dart';
-import 'pub_diagnostic.dart';
-import 'retrieval_delta.dart';
+import 'checks/docker_readiness.dart';
+import 'checks/pub_diagnostic.dart';
+import 'retrieval/retrieval_delta.dart';
 
 /// Run from a trusted checkout. All package resolution and builds use a
 /// disposable clone. Keep the report on stdout and progress on stderr.
@@ -241,12 +241,12 @@ Future<void> main(List<String> args) async {
     );
     await step('compiled CLI commands', [
       dart,
-      'tool/test_compiled_delivery.dart',
+      'test/delivery/test_compiled_delivery.dart',
       cli,
     ], skip: built ? null : 'CLI unavailable');
     await step('worker retries', [
       dart,
-      'tool/test_worker_retries.dart',
+      'test/delivery/test_worker_retries.dart',
     ], skip: deps ? null : 'host dependencies unavailable');
 
     return deps;
@@ -257,7 +257,7 @@ Future<void> main(List<String> args) async {
     if (Platform.isLinux || Platform.isMacOS)
       await step('sandbox mounts', [
         dart,
-        'tool/test_rag_docker.dart',
+        'test/retrieval/test_rag_docker.dart',
         '--check-mounts',
       ]);
     final docker = dockerOnly || args.contains('--docker');
@@ -268,7 +268,7 @@ Future<void> main(List<String> args) async {
     }
     final passed = await step(
       'Docker sandbox',
-      [dart, 'tool/test_rag_docker.dart', image, if (apple) '--arm64'],
+      [dart, 'test/retrieval/test_rag_docker.dart', image, if (apple) '--arm64'],
       skip: !docker ? 'use --docker' : null,
       minutes: 15,
     );
@@ -281,7 +281,7 @@ Future<void> main(List<String> args) async {
     for (final service in ['embeddings', 'chat', 'reranker']) {
       final ok = await step(
         'probe $service',
-        [dart, 'tool/check_rag_services.dart', service],
+        [dart, 'tool/checks/check_rag_services.dart', service],
         live: true,
         skip: service == 'reranker' && !original.containsKey('DAI_RERANK_URL')
             ? 'missing DAI_RERANK_URL'
@@ -292,7 +292,7 @@ Future<void> main(List<String> args) async {
 
     return step(
       'probe pipeline',
-      [dart, 'tool/check_rag_services.dart', 'pipeline'],
+      [dart, 'tool/checks/check_rag_services.dart', 'pipeline'],
       live: true,
       skip: ready ? null : 'individual probes incomplete',
       minutes: 20,
@@ -393,16 +393,16 @@ Future<void> main(List<String> args) async {
       'test_retrieval_history',
       if (Platform.isLinux || Platform.isMacOS) 'test_system_sqlite',
     ]) {
-      await step(test, [dart, 'tool/$test.dart']);
+      await step(test, [dart, 'test/retrieval/$test.dart']);
     }
     for (final hold in [false, true]) {
       await step(hold ? 'offline holdout' : 'offline development', [
         dart,
-        'tool/evaluate_repository.dart',
+        'tool/retrieval/evaluate_repository.dart',
         if (hold) '--holdout',
       ], metrics: true);
     }
-    await step('discovery runtime', [dart, 'tool/test_discovery_runtime.dart']);
+    await step('discovery runtime', [dart, 'test/delivery/test_discovery_runtime.dart']);
     await checkDocker();
     final ready = await checkServices();
     late bool compiled;
@@ -411,7 +411,7 @@ Future<void> main(List<String> args) async {
       deps = true;
       compiled = await step('compile SDK index', [
         dart,
-        'tool/build_sdk_index.dart',
+        'tool/retrieval/build_sdk_index.dart',
         binary,
       ]);
     } else {
@@ -427,7 +427,7 @@ Future<void> main(List<String> args) async {
       );
       await step(
         'SQLite rollback',
-        [dart, 'bin/test_persist.dart'],
+        [dart, 'test/test_persist.dart'],
         cwd: helper,
         skip: indexDeps ? null : unavailable,
       );
@@ -440,7 +440,7 @@ Future<void> main(List<String> args) async {
     }
     final tested = await step('SQLite and AST integration', [
       dart,
-      'tool/test_rag_models.dart',
+      'test/retrieval/test_rag_models.dart',
       binary,
     ], skip: compiled ? null : 'no binary');
     final protocol = await step(
@@ -449,7 +449,7 @@ Future<void> main(List<String> args) async {
           : 'Package repository protocol (loopback)',
       [
         dart,
-        'tool/test_sdk_repository.dart',
+        'test/retrieval/test_sdk_repository.dart',
         binary,
         if (!sdk && deps) '--worker',
       ],
@@ -467,7 +467,7 @@ Future<void> main(List<String> args) async {
           : null;
       final command = [
         dart,
-        sdk ? 'tool/evaluate_live_sdk.dart' : 'tool/evaluate_live_rag.dart',
+        sdk ? 'tool/retrieval/evaluate_live_sdk.dart' : 'tool/retrieval/evaluate_live_rag.dart',
         if (suite == 'holdout') '--holdout',
       ];
       await step(

@@ -12,7 +12,7 @@ These milestones describe private builds. A version number identifies a developm
 | 11.0 | Process many inputs | Validate a JSON Lines batch before execution, preserve IDs and isolate failures. |
 | 12.0 | Evaluate workflow quality | Run repeatable cases and report per-case checks, totals and a failing exit status without exposing answers. |
 
-Use the [workflow guide](v8.md) for examples. Existing definitions remain sequential and text-based unless they opt in. Keep sensitive input, checkpoints and reports outside source control. The [release checklist](v7.md) still requires native AMD64 and ARM64 Docker runs and a real model before stable distribution.
+Use the [workflow guide](versions/v8.md) for examples. Existing definitions remain sequential and text-based unless they opt in. Keep sensitive input, checkpoints and reports outside source control. The [release checklist](versions/v7.md) still requires native AMD64 and ARM64 Docker runs and a real model before stable distribution.
 
 ## 9.0 · Structured answers
 
@@ -155,7 +155,7 @@ Up to 16 workflows and 100 total cases are supported. The runner reads all defin
 docker compose run --rm -T -v "$suite:/input:ro" dai workflow suite /input --check
 ```
 
-A suite contains prompts and inputs in plaintext. Share only synthetic or explicitly approved examples. No checkpoint, credential or local database is required. Run `sh tool/test_upgrade.sh /path/to/12.0-checkout` to test an isolated migration and rollback.
+A suite contains prompts and inputs in plaintext. Share only synthetic or explicitly approved examples. No checkpoint, credential or local database is required. Run `sh test/packaging/test_upgrade.sh /path/to/12.0-checkout` to test an isolated migration and rollback.
 
 ## Knowledge tools through version 30
 
@@ -253,7 +253,7 @@ dai kb search "$copy" "greenhouse"
 
 The export creates a fresh directory with only approved source bytes, a regenerated manifest and SHA-256 checksums. No database, environment files, model settings or answer history are copied. Source documents may contain sensitive material. Check the contents before sharing. The offline check rejects altered document bytes, missing files, unexpected entries and links. Keep a trusted reference outside the directory because anyone who can change the files can replace the checksums too.
 
-To check a 20.0 upgrade and rollback on a synthetic database, run `sh tool/test_upgrade.sh /path/to/20.0-checkout`.
+To check a 20.0 upgrade and rollback on a synthetic database, run `sh test/packaging/test_upgrade.sh /path/to/20.0-checkout`.
 
 ## Offline research roadmap · 31–40
 
@@ -308,7 +308,7 @@ Choose Offline brief in Knowledge to gather excerpts in a background isolate. Th
 
 ### 40.0 · Private research preview
 
-See [upgrade notes](v40.md). Run `sh tool/test_upgrade.sh /path/to/30-checkout` to check session and schedule recovery. Run `dart tool/test_knowledge_cli.dart ./dai` against a compiled CLI to exercise all new offline commands before the mock model request.
+See [upgrade notes](versions/v40.md). Run `sh test/packaging/test_upgrade.sh /path/to/30-checkout` to check session and schedule recovery. Run `dart test/cli/test_knowledge_cli.dart ./dai` against a compiled CLI to exercise all new offline commands before the mock model request.
 
 ## Reusable prompts · 41–50
 
@@ -363,7 +363,7 @@ Open Prompt templates from the home screen. Edit the text, choose Build fields, 
 
 ### 50.0 · package reusable prompts and verify upgrades from 40
 
-The [prompt guide](v50.md) covers private workflows, review limits and local upgrades. The native CLI fixture verifies model selection, rejects stale input and counts outbound requests.
+The [prompt guide](versions/v50.md) covers private workflows, review limits and local upgrades. The native CLI fixture verifies model selection, rejects stale input and counts outbound requests.
 
 ## Prompt batches · 51–60
 
@@ -528,7 +528,7 @@ In Knowledge, enter an agenda directory with `windows.json` and choose **Time pl
 
 ### 80.0 · package the offline planner and test upgrades from 70
 
-Run `dart test/test_planner.dart` and `dart tool/test_planner_cli.dart dart agent.dart` to verify planning, exports and prompt compatibility. The extension smoke test checks effort totals.
+Run `dart test/test_planner.dart` and `dart test/cli/test_planner_cli.dart dart agent.dart` to verify planning, exports and prompt compatibility. The extension smoke test checks effort totals.
 
 ## Offline session journal · 81–90
 
@@ -583,7 +583,7 @@ Open Knowledge and choose **Session handoff** for a journal directory. Editing e
 
 ### 90.0 · package the session journal and verify v80 upgrades
 
-Use `dart test/test_journal.dart` and `dart tool/test_journal_cli.dart dart agent.dart` to check session parsing and boundaries. The English session log records the merge, implementation decisions, verification and outstanding native checks.
+Use `dart test/test_journal.dart` and `dart test/cli/test_journal_cli.dart dart agent.dart` to check session parsing and boundaries. The English session log records the merge, implementation decisions, verification and outstanding native checks.
 
 ## Journal authoring and portable copies · 91–100
 
@@ -638,7 +638,7 @@ Use **Privacy review** in Knowledge or `dai capture review DIRECTORY`. Results i
 
 ### 100.0 · package journal capture and verify the v90 migration
 
-Run `dart test/test_capture.dart` and `dart tool/test_capture_cli.dart dart agent.dart` to check draft handling and verified exports. The updated project journal records local checks, outstanding limitations and the v90 merge.
+Run `dart test/test_capture.dart` and `dart test/cli/test_capture_cli.dart dart agent.dart` to check draft handling and verified exports. The updated project journal records local checks, outstanding limitations and the v90 merge.
 
 ## Document comparisons · 101–110
 
@@ -693,7 +693,7 @@ Knowledge now accepts an earlier directory for **Compare offline**. Changing eit
 
 ### 110.0 · package document comparison and verify v100 upgrades
 
-Run `dart test/test_changes.dart` and `dart tool/test_changes_cli.dart dart agent.dart` to exercise line comparisons and approval checks. The project journal includes local verification and outstanding limitations.
+Run `dart test/test_changes.dart` and `dart test/cli/test_changes_cli.dart dart agent.dart` to exercise line comparisons and approval checks. The project journal includes local verification and outstanding limitations.
 
 ## 111–120 · Offline Markdown navigation
 
@@ -737,7 +737,7 @@ Choose Knowledge → Audit links to list up to 100 source locations without show
 
 ### 120.0 · package offline navigation and test the v110 upgrade
 
-Use the `docs/v120.md` to reproduce and repair two broken links. Run `dart tool/test_links_cli.dart dart agent.dart` to exercise all eight subcommands. The session journal records the upgrade, recovery and local package checks.
+Use the `docs/versions/v120.md` to reproduce and repair two broken links. Run `dart test/cli/test_links_cli.dart dart agent.dart` to exercise all eight subcommands. The session journal records the upgrade, recovery and local package checks.
 
 ## 121–130 · Repair links in a reviewed copy
 
@@ -781,7 +781,7 @@ In Knowledge choose Suggest link fixes for up to three candidate destinations pe
 
 ### 130.0 · preserve inline code in headings and package reviewed repairs
 
-The guide at `docs/v130.md` covers the release workflow. The regression test exercises 800 links to formatted headings. The upgrade harness now accepts v120 and the journal records local verification.
+The guide at `docs/versions/v130.md` covers the release workflow. The regression test exercises 800 links to formatted headings. The upgrade harness now accepts v120 and the journal records local verification.
 
 ## Collection quality
 
@@ -795,52 +795,52 @@ Expose the same read-only report in Knowledge. Document limitations, test the v1
 
 ### Shared phrase locations · Development after v132
 
-Use [the location command](phrase-locations.md) to find the first shared three-word phrase by line number in a selected pair without printing document text.
+Use [the location command](knowledge/phrase-locations.md) to find the first shared three-word phrase by line number in a selected pair without printing document text.
 
 ### Directional coverage · Development after v132
 
-Use [kb coverage](coverage.md) to find short notes embedded in longer documents.
+Use [kb coverage](knowledge/coverage.md) to find short notes embedded in longer documents.
 
 ### Document groups · Development after v132
 
-Use [kb groups](groups.md) to review connected documents and trace indirect matches through the shortest chain of direct overlaps.
+Use [kb groups](knowledge/groups.md) to review connected documents and trace indirect matches through the shortest chain of direct overlaps.
 
 ### Overlap changes · Development after v132
 
-Use [kb overlap-diff](overlap-diff.md) to compare new, persistent and resolved pairs across two manifests at a common threshold.
+Use [kb overlap-diff](knowledge/overlap-diff.md) to compare new, persistent and resolved pairs across two manifests at a common threshold.
 
 ### Shareable overlap report · Development after v132
 
-Use [kb overlap-report](overlap-report.md) for a Markdown summary with manifest indexes and no filenames or source text.
+Use [kb overlap-report](knowledge/overlap-report.md) for a Markdown summary with manifest indexes and no filenames or source text.
 
 ### Desktop overlap threshold · Development after v132
 
-Use [the desktop threshold control](desktop-overlap.md) in Knowledge to adjust the overlap analysis and clear stale reports.
+Use [the desktop threshold control](knowledge/desktop-overlap.md) in Knowledge to adjust the overlap analysis and clear stale reports.
 
 ### Collection verification · Development after v132
 
-The [collection verification guide](collection-verification.md) records the compiled CLI workflow, boundary checks and measurements. The planned collection quality features are implemented. The desktop threshold and other widget tests passed after restoring the desktop dependency sources. Continue by testing realistic edge cases and fixing any defects found.
+The [collection verification guide](knowledge/collection-verification.md) records the compiled CLI workflow, boundary checks and measurements. The planned collection quality features are implemented. The desktop threshold and other widget tests passed after restoring the desktop dependency sources. Continue by testing realistic edge cases and fixing any defects found.
 
 ### Unicode word boundaries · Development after v132
 
-The common scanner retains combining marks and Unicode join controls within words to avoid false triple matches in multilingual collections. Local search and evidence previews now share the same token policy, while literal phrase search retains substring matching. See [word boundaries](word-boundaries.md) for the token contract and remaining limitations.
+The common scanner retains combining marks and Unicode join controls within words to avoid false triple matches in multilingual collections. Local search and evidence previews now share the same token policy, while literal phrase search retains substring matching. See [word boundaries](knowledge/word-boundaries.md) for the token contract and remaining limitations.
 
 ### Repeated document indexes · Development after v132
 
-Collection comparisons reuse triple indexes for exactly repeated document text while counting every manifest entry toward the word limit. See [paired measurements](collection-verification.md#paired-measurements-identical-text-index-reuse) for the observed duplicate-heavy improvement and disjoint-input cost.
+Collection comparisons reuse triple indexes for exactly repeated document text while counting every manifest entry toward the word limit. See [paired measurements](knowledge/collection-verification.md#paired-measurements-identical-text-index-reuse) for the observed duplicate-heavy improvement and disjoint-input cost.
 
 ### Threshold-aware collection comparisons · Development after v132
 
-Coverage and overlap stop checking a pair once the remaining triples cannot meet the threshold. Accepted pairs keep their exact counts and scores. The [paired measurements](collection-verification.md#paired-measurements-for-threshold-filtering) cover disjoint and near-duplicate inputs at 1 and 99 percent.
+Coverage and overlap stop checking a pair once the remaining triples cannot meet the threshold. Accepted pairs keep their exact counts and scores. The [paired measurements](knowledge/collection-verification.md#paired-measurements-for-threshold-filtering) cover disjoint and near-duplicate inputs at 1 and 99 percent.
 
 ### Repeated collection pair comparisons · Development after v132
 
-Coverage and overlap reuse exact shared counts and threshold rejections across repeated index pairs. The [paired measurements](collection-verification.md#paired-measurements-for-repeated-pair-comparisons) include mixed variants near the overlap and coverage thresholds.
+Coverage and overlap reuse exact shared counts and threshold rejections across repeated index pairs. The [paired measurements](knowledge/collection-verification.md#paired-measurements-for-repeated-pair-comparisons) include mixed variants near the overlap and coverage thresholds.
 
 ### Dense document groups · Development after v132
 
-Group reports avoid unnecessary path searches for direct pairs and stop when all required indirect paths have been found. The [group guide](groups.md) preserves the shortest-path and filename tie-break contract. See the [grouping measurements](collection-verification.md#paired-measurements-for-dense-document-groups) for dense and sparse graphs.
+Group reports avoid unnecessary path searches for direct pairs and stop when all required indirect paths have been found. The [group guide](knowledge/groups.md) preserves the shortest-path and filename tie-break contract. See the [grouping measurements](knowledge/collection-verification.md#paired-measurements-for-dense-document-groups) for dense and sparse graphs.
 
 ### Equivalent triple indexes · Development after v132
 
-Collection comparisons share an index when distinct document text produces exactly the same set of word triples. The [verification guide](collection-verification.md#paired-measurements-for-equivalent-triple-indexes) describes the reuse rules, byte identity and measured costs.
+Collection comparisons share an index when distinct document text produces exactly the same set of word triples. The [verification guide](knowledge/collection-verification.md#paired-measurements-for-equivalent-triple-indexes) describes the reuse rules, byte identity and measured costs.

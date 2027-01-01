@@ -35,10 +35,10 @@ jobs:
           channel: stable
           flutter-version: '3.50.4'
       - run: sh tool/verify.sh
-      - run: sh tool/test_gh.sh
-      - run: sh tool/test_upgrade.sh .previous
+      - run: sh test/packaging/test_gh.sh
+      - run: sh test/packaging/test_upgrade.sh .previous
       - run: sh tool/package.sh
-      - run: sh tool/package_desktop.sh
+      - run: sh tool/packaging/package_desktop.sh
       - if: runner.os == 'Linux'
         name: Check that the packaged desktop opens a window
         run: |

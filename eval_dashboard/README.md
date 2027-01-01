@@ -15,10 +15,10 @@ flutter run -d web-server --web-hostname localhost --web-port 7357
 Open [the dashboard](http://localhost:7357) in a regular browser profile. Use the same origin each time. The Chrome debug launcher can use a temporary profile. For a release build, use the following command from this directory. Serve the entire build/web folder over HTTPS or localhost, including licenses/ and assets/NOTICES.
 
 ```sh
-sh ../tool/package_dashboard.sh
+sh ../tool/packaging/package_dashboard.sh
 ```
 
-Serve sqlite3.wasm as application/wasm. The development download and release module have separate SHA-256 pins. For the Debian x64 release builder and its prerequisites, see the [source build and notices](../docs/flutter-licenses.md#sqlite-wasm-release-build).
+Serve sqlite3.wasm as application/wasm. The development download and release module have separate SHA-256 pins. For the Debian x64 release builder and its prerequisites, see the [source build and notices](../docs/legal/flutter-licenses.md#sqlite-wasm-release-build).
 
 ### Import and recovery
 
