@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "issues": [
+    {"id":"empty","title":"Explain the empty list","acceptance":"When no notes exist, show Create a note once.","priority":3,"needs":[]},
+    {"id":"save","title":"Save one note","acceptance":"A valid note remains visible after reopening the app. A failed save keeps the draft.","priority":2,"needs":[]},
+    {"id":"retry","title":"Retry failed saves","acceptance":"After a failed save, retry creates exactly one note.","priority":1,"needs":["save"]}
+  ],
+  "events": []
+}

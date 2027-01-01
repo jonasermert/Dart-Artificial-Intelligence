@@ -1,0 +1,9 @@
+{
+  "schema": 1,
+  "parallelism": 2,
+  "steps": [
+    {"id":"benefits","prompt":"Describe likely benefits of the proposal.","needs":["stdin"]},
+    {"id":"risks","prompt":"Describe likely risks of the proposal.","needs":["stdin"]},
+    {"id":"compare","prompt":"Compare these perspectives and suggest a test.","needs":["benefits","risks"]}
+  ]
+}

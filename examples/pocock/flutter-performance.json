@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "id": "flutter-performance",
+      "prompt": "Identify a measurable hot path in the supplied Flutter change. Propose a profile-mode scenario on a named device, comparable before and after runs, frame and allocation metrics and a regression check. Label unmeasured hypotheses.",
+      "needs": [
+        "stdin"
+      ]
+    }
+  ]
+}

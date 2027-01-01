@@ -1,0 +1,2 @@
+{"id":"approved","input":"The team approved Friday.","expect":{"fields":{"confirmed":true}}}
+{"id":"proposed","input":"Friday is only a suggestion.","expect":{"fields":{"confirmed":false}}}

@@ -1,0 +1,44 @@
+.dart_tool/
+build/
+.idea/
+*.iml
+.env
+.env.*
+.dai/
+*.sqlite*
+*.db
+*.db-*
+.DS_Store
+*.log
+.gradle/
+
+# Operator secrets and native signing files
+*.pem
+*.p12
+*.pfx
+*.key
+*.jks
+*.mobileprovision
+
+# Private deployment snapshots
+dai-state-*/
+dai-run-*/
+
+# Private recordings, evaluations and local journal exports
+/session-logs/
+/evaluation/
+**/held.json
+**/human.json
+**/reviewed.json
+**/recording.json
+**/baseline.json
+**/current.json
+**/handoff.md
+**/follow-ups.json
+/intellij/dai-intellij-*.zip
+
+# Recreated by Flutter when resolving the desktop lockfile
+/desktop/linux/flutter/generated_plugin_registrant.cc
+/desktop/linux/flutter/generated_plugin_registrant.h
+/desktop/linux/flutter/generated_plugins.cmake
+/desktop/macos/Flutter/GeneratedPluginRegistrant.swift

@@ -1,0 +1,7 @@
+{
+ "schema": 1,
+ "cases": [
+   {"id":"basic","values":{"topic":"rainbows","audience":"beginners"},"expected":"Explain rainbows to beginners. End with a short exercise about rainbows."},
+   {"id":"literal","values":{"topic":"{{topic}}","audience":"editors"},"expected":"Explain {{topic}} to editors. End with a short exercise about {{topic}}."}
+ ]
+}

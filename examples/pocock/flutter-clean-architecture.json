@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "id": "flutter-clean-architecture",
+      "prompt": "Trace one acceptance case through UI, state, domain and data boundaries. Identify coupling with concrete file evidence. Keep Flutter and persistence details out of pure policy. Suggest the smallest boundary change and a public behavior test. Preserve existing project conventions.",
+      "needs": [
+        "stdin"
+      ]
+    }
+  ]
+}

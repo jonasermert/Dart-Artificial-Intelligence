@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dai · Dein Assistent für Terminal und Desktop</title>
+<meta name="description" content="Verbinde ausgewählte GitHub-Projekte, erkunde Issues und bereite Reviews vor.">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css"><script defer src="page.js"></script>
+</head>
+<body>
+<header><a class="brand" href="./"><img src="mark.svg" alt="" width="42" height="42">dai</a>
+<nav><a href="#start">Installation</a><a href="#privacy">Datenschutz</a></nav></header>
+<main>
+<section class="hero">
+<div><span class="badge">Private Vorschau · 4.x</span>
+<h1>Dein Projekt.<br>Dein Terminal.</h1>
+<p>Frag dai nach offenen Aufgaben, analysiere Flutter-Code und prüfe Änderungen. Du wählst das Modell und gibst die Werkzeuge frei.</p>
+<a class="cta" href="#start">Lokal starten <span>↓</span></a></div>
+<div class="terminal" aria-label="Interaktive Befehlsbeispiele">
+<div class="title"><i></i><i></i><i></i><span>BEISPIEL / GH DAI</span></div>
+<div class="tabs"><button aria-pressed="true" data-id="0">GitHub</button><button aria-pressed="false" data-id="1">Flutter</button><button aria-pressed="false" data-id="2">Chat</button></div>
+<div aria-live="polite"><code id="cmd">gh dai app open</code><pre id="result">1. team/mobile
+2. team/website
+
+Projektnummer &gt; 1
+Issue #12 · Navigation testen
+PR #18 · Kalender aktualisieren</pre></div>
+</div></section>
+<section id="start"><div class="label">01 / INSTALLATION</div><h2>In drei Schritten zum ersten Chat</h2>
+<div class="grid">
+<article><h3>CLI einrichten</h3><p>Im privaten Checkout mit Dart ab 3.13 und GitHub CLI unter macOS oder Linux ausführen.</p><div class="copy"><code>sh tool/gh.sh install</code><button>Kopieren</button></div></article>
+<article><h3>Modell laden</h3><p>Starte Ollama. Für den lokalen Chat kannst du ein Modell mit Tool Calling verwenden.</p><div class="copy"><code>ollama pull qwen3:4b</code><button>Kopieren</button></div></article>
+<article><h3>Gespräch starten</h3><p>Starte einen Chat ohne Ordnerfreigabe. Mit /exit beendest du die Sitzung.</p><div class="copy"><code>gh dai</code><button>Kopieren</button></div></article>
+</div></section>
+<section id="connect"><div class="label">02 / GITHUB APP</div><h2>Projekte gezielt freigeben</h2>
+<p>Die App ist für private Tests vorgesehen. Ein öffentlicher Installationslink ist noch nicht verfügbar. Für die Testinstallation brauchst du die Client-ID und den App-Namen aus deiner GitHub-Konfiguration.</p>
+<details><summary>Testinstallation verbinden</summary><p>Setze DAI_APP_CLIENT_ID und DAI_APP_SLUG. Mit <code>gh dai app install</code> erhältst du den Installationslink. Wähle die erlaubten Projekte. Starte dann <code>gh dai app repos</code> und bestätige den Gerätecode ausschließlich auf github.com/login/device.</p></details>
+<details><summary>Welche Rechte sind nötig?</summary><p>Die Projektübersicht liest Metadaten, Issues und Pull Requests. Der optionale Review-Dienst verarbeitet Webhooks. Erst für bestätigte Kommentare benötigt er Schreibzugriff auf die betreffende Kategorie.</p></details>
+</section>
+<section id="privacy"><div class="label">03 / DATEN</div><h2>Was wird gespeichert?</h2>
+<p>Diese statische Vorschau verwendet keine Analyse-Skripte, Cookies oder externen Schriftarten. Benannte Gespräche liegen lokal unverschlüsselt in SQLite. Die App-Anmeldung hält das Zugriffstoken nur im Speicher.</p>
+<p>Modellanfragen können Dokumentauszüge und Tool-Ergebnisse enthalten. Bei einem Cloud-Modell gelangen diese an den ausgewählten Anbieter. Der optionale Review-Dienst speichert Entwürfe auf dem Betreiberrechner. Prüfe sensible Inhalte vor der Freigabe.</p>
+<details><summary>Verbindung entfernen</summary><p>Beende die Sitzung und widerrufe die Autorisierung und die Installation separat in den GitHub-Einstellungen. Lokale Gespräche und Review-Entwürfe bleiben bestehen, bis du sie löschst.</p></details>
+</section></main>
+<footer>dai · Private Testversion <a href="#start">Zur Installation ↑</a></footer>
+</body></html>

@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "id": "write-a-prd",
+      "prompt": "Turn the confirmed decision log into a concise PRD. Include users, problem, observable outcome, constraints, architecture boundaries, non-goals, failure modes, privacy, numbered Given/When/Then criteria and verification plan. Flag unresolved choices as blockers. Do not infer consent.",
+      "needs": [
+        "stdin"
+      ]
+    }
+  ]
+}

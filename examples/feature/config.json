@@ -1,0 +1,15 @@
+{
+  "repository": "example/project",
+  "base": "main",
+  "image": "dart:3.14.4-sdk",
+  "tasks": {
+    "counts": {
+      "sources": ["counter.dart", "label.dart", "lib/range.dart"],
+      "tests": ["check.dart", "checks/label.dart"],
+      "create": ["lib/range.dart", "checks/label.dart"],
+      "context": ["limits.dart"],
+      "command": ["dart", "check.dart"],
+      "redMarker": "negative count"
+    }
+  }
+}

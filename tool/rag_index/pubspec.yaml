@@ -1,0 +1,8 @@
+name: dai_rag_index
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dependencies:
+  analyzer: ">=10.0.0 <15.0.0"
+  crypto: ^3.0.7
+  sqlite3: 2.9.4

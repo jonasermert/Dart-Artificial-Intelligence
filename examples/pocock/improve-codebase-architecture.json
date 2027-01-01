@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "id": "improve-codebase-architecture",
+      "prompt": "Trace recurring defects to a boundary or missing check. Recommend one small interface change, a migration path and a durable regression check. Explain what to remove or simplify and how to measure improvement. Avoid speculative abstractions.",
+      "needs": [
+        "stdin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+[
+  {
+    "id": "dart-1",
+    "prompt": "What does [1,2,3].take(2).last return? Return only the answer without Markdown or punctuation around it.",
+    "expected": "2",
+    "rule": "exact"
+  },
+  {
+    "id": "dart-2",
+    "prompt": "What does 'flutter'.length return? Return only the answer without Markdown or punctuation around it.",
+    "expected": "7",
+    "rule": "exact"
+  },
+  {
+    "id": "dart-3",
+    "prompt": "What is 7 ~/ 2 in Dart? Return only the answer without Markdown or punctuation around it.",
+    "expected": "3",
+    "rule": "exact"
+  },
+  {
+    "id": "dart-4",
+    "prompt": "What is {1,1,2}.length in Dart? Return only the answer without Markdown or punctuation around it.",
+    "expected": "2",
+    "rule": "exact"
+  },
+  {
+    "id": "dart-5",
+    "prompt": "What is the Dart literal for an absent nullable value? Return only the answer without Markdown or punctuation around it.",
+    "expected": "null",
+    "rule": "exact"
+  },
+  {
+    "id": "dart-6",
+    "prompt": "Which Dart keyword waits for a Future inside an async function? Return only the answer without Markdown or punctuation around it.",
+    "expected": "await",
+    "rule": "exact"
+  },
+  {
+    "id": "dart-7",
+    "prompt": "Which Dart core class represents a sequence of asynchronous events? Return only the answer without Markdown or punctuation around it.",
+    "expected": "Stream",
+    "rule": "exact"
+  },
+  {
+    "id": "dart-8",
+    "prompt": "Which Dart function decodes JSON text in dart:convert? Return only the answer without Markdown or punctuation around it.",
+    "expected": "jsonDecode",
+    "rule": "exact"
+  },
+  {
+    "id": "flutter-9",
+    "prompt": "Which widget gives a child a fixed width and height without decoration? Return only the answer without Markdown or punctuation around it.",
+    "expected": "SizedBox",
+    "rule": "exact"
+  },
+  {
+    "id": "flutter-10",
+    "prompt": "Which Flutter State lifecycle method releases controllers permanently? Return only the answer without Markdown or punctuation around it.",
+    "expected": "dispose",
+    "rule": "exact"
+  },
+  {
+    "id": "flutter-11",
+    "prompt": "Which property of a BuildContext checks whether it is still attached? Return only the answer without Markdown or punctuation around it.",
+    "expected": "mounted",
+    "rule": "exact"
+  },
+  {
+    "id": "flutter-12",
+    "prompt": "Which command runs Flutter widget tests by default? Return only the answer without Markdown or punctuation around it.",
+    "expected": "flutter test",
+    "rule": "exact"
+  },
+  {
+    "id": "flutter-13",
+    "prompt": "Which Riverpod ref method subscribes a widget to a provider? Return only the answer without Markdown or punctuation around it.",
+    "expected": "ref.watch",
+    "rule": "exact"
+  },
+  {
+    "id": "flutter-14",
+    "prompt": "Which Riverpod ref method reads a provider once without subscribing? Return only the answer without Markdown or punctuation around it.",
+    "expected": "ref.read",
+    "rule": "exact"
+  },
+  {
+    "id": "flutter-15",
+    "prompt": "Which Flutter widget makes its child avoid OS intrusions? Return only the answer without Markdown or punctuation around it.",
+    "expected": "SafeArea",
+    "rule": "exact"
+  },
+  {
+    "id": "flutter-16",
+    "prompt": "Which Flutter widget lays out children horizontally in a non-wrapping line? Return only the answer without Markdown or punctuation around it.",
+    "expected": "Row",
+    "rule": "exact"
+  },
+  {
+    "id": "cli-17",
+    "prompt": "Given dai doctor [--json], request JSON status. Return only the answer without Markdown or punctuation around it.",
+    "expected": "dai doctor --json",
+    "rule": "exact"
+  },
+  {
+    "id": "cli-18",
+    "prompt": "Given dai kb search DIR QUERY, search docs for apple. Return only the answer without Markdown or punctuation around it.",
+    "expected": "dai kb search docs apple",
+    "rule": "exact"
+  },
+  {
+    "id": "cli-19",
+    "prompt": "Given dai kb audit DIR, audit notes. Return only the answer without Markdown or punctuation around it.",
+    "expected": "dai kb audit notes",
+    "rule": "exact"
+  },
+  {
+    "id": "cli-20",
+    "prompt": "Given dai workflow compare BASE CURRENT, compare a.json to b.json. Return only the answer without Markdown or punctuation around it.",
+    "expected": "dai workflow compare a.json b.json",
+    "rule": "exact"
+  },
+  {
+    "id": "cli-21",
+    "prompt": "Given dai journal find DIR TERM, find ARM64 under logs. Return only the answer without Markdown or punctuation around it.",
+    "expected": "dai journal find logs ARM64",
+    "rule": "exact"
+  },
+  {
+    "id": "cli-22",
+    "prompt": "Given dai prompt check TEMPLATE CASES, check t.md against c.json. Return only the answer without Markdown or punctuation around it.",
+    "expected": "dai prompt check t.md c.json",
+    "rule": "exact"
+  },
+  {
+    "id": "cli-23",
+    "prompt": "Given dai agenda plan DIR, plan agenda for tasks. Return only the answer without Markdown or punctuation around it.",
+    "expected": "dai agenda plan tasks",
+    "rule": "exact"
+  },
+  {
+    "id": "cli-24",
+    "prompt": "Given dai capture validate FILE, validate draft.md. Return only the answer without Markdown or punctuation around it.",
+    "expected": "dai capture validate draft.md",
+    "rule": "exact"
+  },
+  {
+    "id": "regression-25",
+    "prompt": "14 files were read, 11 sent. How many are missing? Return JSON with integer missing. No Markdown.",
+    "expected": "{\"missing\":3}",
+    "rule": "json"
+  },
+  {
+    "id": "regression-26",
+    "prompt": "A public export option was removed without replacement. Return JSON with boolean breaking. No Markdown.",
+    "expected": "{\"breaking\":true}",
+    "rule": "json"
+  },
+  {
+    "id": "regression-27",
+    "prompt": "Only a private comment changed. Return JSON with boolean breaking. No Markdown.",
+    "expected": "{\"breaking\":false}",
+    "rule": "json"
+  },
+  {
+    "id": "regression-28",
+    "prompt": "Extract the title from title=Fix export. Return JSON with field title. No Markdown.",
+    "expected": "{\"title\":\"Fix export\"}",
+    "rule": "json"
+  },
+  {
+    "id": "regression-29",
+    "prompt": "Four attempts passed twice. Return JSON with numeric passRate between 0 and 1. No Markdown.",
+    "expected": "{\"passRate\":0.5}",
+    "rule": "json"
+  },
+  {
+    "id": "regression-30",
+    "prompt": "Ten of twenty defective answers detected. Return JSON with numeric recall between 0 and 1. No Markdown.",
+    "expected": "{\"recall\":0.5}",
+    "rule": "json"
+  }
+]

@@ -1,0 +1,34 @@
+{
+  "package": "fixture",
+  "files": {
+    "lib/session.dart": "export 'src/identity.dart';",
+    "lib/src/identity.dart": "bool renewSession() => true;",
+    "test/session_test.dart": "import 'package:fixture/session.dart';",
+    "lib/orders.dart": "import 'totals.dart';\nint checkout() => sumItems();",
+    "lib/totals.dart": "int sumItems() => 0;",
+    "lib/db.dart": "void migrateSchema() {}",
+    "lib/gateway.dart": "const error = 'ERR_4097';",
+    "lib/notify.dart": "void pushNotification() {}",
+    "lib/wallet.dart": "void refundPayment() {}",
+    "lib/signin.dart": "void login() {}",
+    "lib/auth.dart": "void authenticate() => login();",
+    "lib/x.dart": "void serializePayload() {}",
+    "lib/bridge.dart": "export 'x.dart';",
+    "test/adapter_test.dart": "import 'package:fixture/bridge.dart';",
+    "lib/metrics.dart": "void recordLatency() {}"
+  },
+  "cases": [
+    {"query":"renewSession", "expected":["lib/src/identity.dart","lib/session.dart","test/session_test.dart"]},
+    {"query":"serializePayload", "expected":["lib/x.dart","lib/bridge.dart","test/adapter_test.dart"]},
+    {"query":"checkout", "expected":["lib/orders.dart","lib/totals.dart"]},
+    {"query":"migrate schema", "expected":["lib/db.dart"]},
+    {"query":"ERR_4097", "expected":["lib/gateway.dart"]},
+    {"query":"pushNotification", "expected":["lib/notify.dart"]},
+    {"query":"refund payment", "expected":["lib/wallet.dart"]},
+    {"query":"authenticate", "expected":["lib/auth.dart","lib/signin.dart"]},
+    {"query":"database upgrade", "followUp":"migrateSchema", "expected":["lib/db.dart"]},
+    {"query":"performance measurement", "followUp":"recordLatency", "expected":["lib/metrics.dart"]},
+    {"query":"lunar eclipse", "expected":[]},
+    {"query":"barcode scanning", "expected":[]}
+  ]
+}

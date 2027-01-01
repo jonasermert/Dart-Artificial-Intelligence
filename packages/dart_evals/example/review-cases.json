@@ -1,0 +1,182 @@
+[
+  {
+    "id": "review-empty-count",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(<int>[].length == 0);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-exclusive-limit",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(List.generate(3, (i) => i).last == 3);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-null-fallback",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert((int.tryParse(\"no\") ?? -1) == -1);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-zero-even",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(!0.isEven);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-clamp",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert((-4).clamp(0, 10) == 0);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-cap",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(101.clamp(1, 100) == 101);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-truncation",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert((-7 ~/ 2) == -4);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-remainder",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert((-7).remainder(3) == -1);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-rounding",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert((-2.5).round() == -2);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-negative-modulo",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert((-1 % 3) == 2);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-empty-every",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(<int>[].every((x) => x > 0));",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-empty-any",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(<int>[].any((x) => x > 0));",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-stable-where",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert([4, 2, 1].where((x) => x.isEven).first == 2);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-reverse-index",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert([1, 2, 3].reversed.elementAt(1) == 2);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-slice",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert([9, 8, 7].sublist(0, 2).last == 8);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-take-short",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert([4].take(2).length == 2);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-skip-all",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert([8, 9].skip(2).isEmpty);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-duplicate-keys",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert({\"a\": 0}.containsKey(\"A\"));",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-missing-index",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert([3, 5].indexOf(4) == 0);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-nullable-map",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(<String,int?>{\"a\": null}.containsKey(\"a\"));",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-deduplicate",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert([2, 1, 2].toSet().length == 3);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-fold-initial",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert([1, 2].fold<int>(10, (a, b) => a + b) == 13);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-filter-types",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(<Object>[1,\"2\",3].whereType<int>().length == 3);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-case-sensitive",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(\"Dart\".startsWith(\"d\"));",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-trim-edges",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(\"  a b \".trim() == \"a b\");",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-utf16",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(\"🚀\".length == 1);",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-runes",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(\"🚀\".runes.length == 1);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-replace-first",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(\"aba\".replaceFirst(\"a\", \"x\") == \"xbx\");",
+    "expected": "FAIL",
+    "rule": "exact"
+  },
+  {
+    "id": "review-duration",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(const Duration(seconds: 119).inMinutes == 1);",
+    "expected": "PASS",
+    "rule": "exact"
+  },
+  {
+    "id": "review-leap-day",
+    "prompt": "Review this proposed Dart regression check. Would it pass with assertions enabled? Reply only PASS or FAIL. Check: assert(DateTime.utc(2024, 3, 0).day == 29);",
+    "expected": "PASS",
+    "rule": "exact"
+  }
+]

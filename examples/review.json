@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "model": "qwen3:4b",
+  "readOnly": true,
+  "team": true,
+  "stream": true
+}

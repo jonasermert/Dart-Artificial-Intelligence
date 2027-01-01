@@ -1,0 +1,5 @@
+name: dart_evals
+description: Offline replay, deterministic checks and calibrated language model grading.
+version: 0.1.0
+environment:
+  sdk: ^3.13.0

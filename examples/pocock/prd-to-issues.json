@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "id": "prd-to-issues",
+      "prompt": "Convert the approved PRD into small end-to-end slices. Return ONLY raw JSON, no fences. Example shape: {\"schema\":1,\"issues\":[{\"id\":\"save\",\"title\":\"Save one note\",\"acceptance\":\"AC1: reopening shows the saved note\",\"priority\":2,\"needs\":[]}],\"events\":[]}. Replace sample content. Map all acceptance criteria, preserve their IDs and include observable tests. Use 1-32 issues with exactly those keys, unique lowercase ASCII letter IDs up to 40 characters, integer priority 1 (highest) to 5, distinct earlier dependencies only. Keep events empty. No extra fields.",
+      "needs": [
+        "stdin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "repository": "example/project",
+  "base": "main",
+  "image": "local/dart-checks:cached",
+  "tasks": {
+    "offset": {
+      "discover": true,
+      "allowRename": true,
+      "allowDelete": true,
+      "pub": "dart",
+      "command": ["dart", "check.dart"],
+      "redMarker": "need offset"
+    }
+  }
+}

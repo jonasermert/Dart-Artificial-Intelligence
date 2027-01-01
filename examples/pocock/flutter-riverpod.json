@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "id": "flutter-riverpod",
+      "prompt": "Review provider dependencies, watch versus read, disposal, stale asynchronous results and loading, error and retry states. Respect the installed Riverpod version. Propose a provider override test and a user-visible assertion. Flag missing version or code evidence.",
+      "needs": [
+        "stdin"
+      ]
+    }
+  ]
+}

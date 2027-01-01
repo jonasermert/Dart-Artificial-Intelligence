@@ -1,0 +1,6 @@
+name: dai_marketplace
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dependencies:
+  crypto: ^3.0.7

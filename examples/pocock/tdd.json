@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "id": "tdd",
+      "prompt": "Read the current phase, issue, history and supplied source. Work on one observable behavior. For start, identify the first thin slice. For red, propose one failing public behavior test and command. For green, use the actual failure to propose the smallest patch. For refactor, preserve behavior and specify reruns. Stop after the current phase. Ask for missing evidence. Never claim execution, pass review or approve.",
+      "needs": [
+        "stdin"
+      ]
+    }
+  ]
+}

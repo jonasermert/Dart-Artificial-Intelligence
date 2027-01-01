@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "issues": [{
+    "id": "counts",
+    "title": "Keep displayed counts and stored counts within limits",
+    "acceptance": "Clamp all counts to 0 through maximum inclusive. Share the policy via lib/range.dart. Update both public functions. Add negative and overflow coverage in check.dart and checks/label.dart. Call the label checks from check.dart. Throw StateError('negative count') on a negative count regression before checking labels.",
+    "priority": 1,
+    "needs": []
+  }],
+  "events": []
+}

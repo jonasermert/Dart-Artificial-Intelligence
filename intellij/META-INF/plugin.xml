@@ -1,0 +1,15 @@
+<idea-plugin>
+  <id>dev.daiassistant.ide</id>
+  <name>dai Assistant</name>
+  <vendor>dai contributors</vendor>
+  <version>3.0.0</version>
+  <idea-version since-build="251"/>
+  <depends>com.intellij.modules.platform</depends>
+  <description>Ask your local dai assistant about selected text or a new question.</description>
+  <actions>
+    <action id="DAI.AskLocal" class="dev.daiassistant.ide.Ask" text="Ask dai…">
+      <add-to-group group-id="ToolsMenu" anchor="last"/>
+      <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+    </action>
+  </actions>
+</idea-plugin>

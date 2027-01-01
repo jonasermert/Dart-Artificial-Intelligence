@@ -1,0 +1,13 @@
+{
+  "repository": "example/project",
+  "base": "main",
+  "image": "dart:3.14.4-sdk",
+  "tasks": {
+    "count": {
+      "source": "counter.dart",
+      "test": "check.dart",
+      "command": ["dart", "check.dart"],
+      "redMarker": "negative count"
+    }
+  }
+}

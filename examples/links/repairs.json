@@ -1,0 +1,6 @@
+{
+  "edits": [
+    {"id": 1, "target": "notes.md"},
+    {"id": 2, "target": "guide.md#setup"}
+  ]
+}

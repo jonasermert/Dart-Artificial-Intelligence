@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="344" viewBox="0 0 1200 344" role="img" aria-labelledby="title description">
+  <title id="title">dai project word cloud</title>
+  <desc id="description">Dart, Flutter, GitHub, Ollama and MCP surround dai. Smaller words describe sessions, skills, local tools and review automation.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1" fill="#95cfb2" opacity=".12"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="344" rx="26" fill="#122720"/>
+  <rect width="1200" height="344" rx="26" fill="url(#grid)"/>
+  <g font-family="DejaVu Sans, Arial, sans-serif" font-weight="700" fill="#eff8eb" text-anchor="middle">
+    <g fill="#baf67c">
+      <text x="600" y="221" font-size="168" letter-spacing="-11">dai</text>
+      <text x="287" y="131" font-size="76" letter-spacing="-4">Dart</text>
+      <text x="889" y="235" font-size="64" letter-spacing="-3">Flutter</text>
+    </g>
+    <text x="284" y="216" font-size="60" letter-spacing="-3">GitHub</text>
+    <text x="906" y="129" font-size="62" letter-spacing="-3">Ollama</text>
+    <text x="608" y="291" font-size="46">MCP</text>
+    <g fill="#7edcc1">
+      <text x="531" y="68" font-size="40">CLI</text>
+      <text x="338" y="282" font-size="43" letter-spacing="-1">SQLite</text>
+      <text x="111" y="177" font-size="34">Skills</text>
+      <text x="1076" y="173" font-size="34">Tools</text>
+      <text x="731" y="61" font-size="31">Sessions</text>
+      <text x="849" y="290" font-size="32">Webhooks</text>
+    </g>
+    <g fill="#b0c9bf" font-size="23" font-weight="500">
+      <text x="346" y="53">Streaming</text>
+      <text x="1026" y="66">Code review</text>
+      <text x="133" y="85">Local AI</text>
+      <text x="139" y="257">Terminal</text>
+      <text x="450" y="142">Git</text>
+      <text x="430" y="188">RAG</text>
+      <text x="1055" y="268">Desktop</text>
+      <text x="863" y="164">Pull requests</text>
+      <text x="318" y="163">IntelliJ</text>
+      <text x="473" y="304">Jobs</text>
+      <text x="726" y="259">API</text>
+    </g>
+  </g>
+</svg>

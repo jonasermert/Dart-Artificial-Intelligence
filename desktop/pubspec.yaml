@@ -1,0 +1,16 @@
+name: dai_desktop
+version: 132.0.0-dev.1+132
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dependencies:
+  crypto: ^3.0.7
+  sqlite3: 2.9.4
+  material_ui: ^1.14.0
+  flutter:
+    sdk: flutter
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+flutter:
+  uses-material-design: true

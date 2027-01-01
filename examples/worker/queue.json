@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "issues": [
+    {
+      "id": "count",
+      "title": "Prevent negative counts",
+      "acceptance": "count(-1) and all negative inputs return zero. Preserve positive values. Add a check throwing StateError('negative count') on failure.",
+      "priority": 1,
+      "needs": []
+    }
+  ],
+  "events": []
+}

@@ -1,0 +1,47 @@
+services:
+  dai: &cli
+    image: dai:132.0.0-dev.1
+    build: .
+    pull_policy: never
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    tmpfs: ["/tmp:rw,noexec,nosuid,size=32m"]
+    stdin_open: true
+    tty: true
+    environment:
+      DAI_OLLAMA_URL: "${DAI_OLLAMA_URL:-http://ollama:11434}"
+      OLLAMA_MODEL: "${OLLAMA_MODEL:-qwen3:4b}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - state:/data/.dai
+
+  runner:
+    <<: *cli
+    profiles: [jobs]
+    command: ["jobs", "run"]
+    stdin_open: false
+    tty: false
+    restart: unless-stopped
+    stop_grace_period: 5m
+    healthcheck:
+      test: ["CMD", "/dai", "jobs", "health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+  ollama:
+    profiles: [local]
+    image: "${DAI_OLLAMA_IMAGE:-ollama/ollama:0.12.11}"
+    volumes:
+      - models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  state: {}
+  models: {}

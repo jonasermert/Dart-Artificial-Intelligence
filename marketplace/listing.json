@@ -1,0 +1,23 @@
+{
+  "stage": "private",
+  "name": "dai Assistant",
+  "tagline": "Explore issues and review changes from your own workspace.",
+  "category": "Code review",
+  "pricingProposal": "Free",
+  "badgeColor": "#162621",
+  "featureTextColor": "#f6f5ee",
+  "logo": "assets/logo.png",
+  "featureBackground": "assets/feature.png",
+  "screenshots": [
+    {"file": "assets/desktop.png", "caption": "Choose a model and decide whether to share a local folder."},
+    {"file": "assets/connect.png", "caption": "Connect GitHub for the current project selection session."}
+  ],
+  "homepage": null,
+  "support": null,
+  "privacy": null,
+  "terms": null,
+  "publisherContact": null,
+  "operator": null,
+  "installation": null,
+  "verifiedPilot": false
+}

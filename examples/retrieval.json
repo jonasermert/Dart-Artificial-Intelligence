@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "cases": [
+    {"id":"opening","query":"greenhouse","source":"garden.md","line":3},
+    {"id":"returns","query":"borrowed tools","source":"workshop.txt","line":2},
+    {"id":"absent","query":"planetarium","source":null}
+  ]
+}

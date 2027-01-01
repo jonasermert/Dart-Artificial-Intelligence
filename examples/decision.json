@@ -1,0 +1,11 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "id": "decision",
+      "needs": ["stdin"],
+      "prompt": "Summarize the decision. Set confirmed to true only for an explicit approval.",
+      "output": {"summary": "string", "confirmed": "boolean"}
+    }
+  ]
+}

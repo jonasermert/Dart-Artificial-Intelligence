@@ -1,0 +1,8 @@
+{
+  "schema": 1,
+  "steps": [
+    {"id": "draft", "prompt": "Explain why leaves change color in autumn in three sentences."},
+    {"id": "review", "prompt": "Identify any inaccurate statements in the draft.", "needs": ["draft"]},
+    {"id": "final", "prompt": "Use the review to revise the draft for a general audience.", "needs": ["draft", "review"]}
+  ]
+}

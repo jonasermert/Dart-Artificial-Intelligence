@@ -1,0 +1,8 @@
+name: dai_cli
+version: 132.0.0-dev.1
+publish_to: none
+environment:
+  sdk: ^3.13.0
+dependencies:
+  crypto: ^3.0.7
+  sqlite3: 2.9.4

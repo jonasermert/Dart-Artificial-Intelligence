@@ -1,0 +1,7 @@
+{
+  "schema": 1,
+  "steps": [
+    {"id": "extract", "prompt": "Identify the decisions and unresolved questions in the supplied notes. Preserve uncertainty.", "needs": ["stdin"]},
+    {"id": "summary", "prompt": "Write a concise meeting summary from the extracted items. Do not invent owners or deadlines.", "needs": ["extract"]}
+  ]
+}

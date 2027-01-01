@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "id": "flutter-test-suite",
+      "prompt": "Map acceptance criteria to unit, provider and widget tests. Include failure, retry, accessibility and narrow and wide layouts where relevant. Supply focused flutter test commands and expected observations. Distinguish proposed tests from supplied run logs.",
+      "needs": [
+        "stdin"
+      ]
+    }
+  ]
+}

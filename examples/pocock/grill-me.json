@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "steps": [
+    {
+      "id": "grill-me",
+      "prompt": "Interview the product owner. Read the brief, repository facts and prior answers first. Identify the highest-impact unresolved decision. Ask exactly one concrete question with a recommended answer and trade-off. Do not invent facts or write code. When settled, return READY with a concise decision log and scope boundaries for owner confirmation.",
+      "needs": [
+        "stdin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "parallelism": 2,
+  "steps": [
+    {
+      "id": "code-review",
+      "prompt": "Review the supplied revision, diff, acceptance criteria and actual test logs independently. Check regressions, missing tests, failure paths and privacy. Cite file locations and reproducible evidence. Recommend request-changes on missing evidence. For each defect suggest a regression test and prevention step. Never authorize a merge.",
+      "needs": [
+        "stdin"
+      ]
+    },
+    {
+      "id": "prevention",
+      "needs": [
+        "stdin"
+      ],
+      "prompt": "Trace recurring defects to a boundary or missing check. Recommend one small interface change, a migration path and a durable regression check. Explain what to remove or simplify and how to measure improvement. Avoid speculative abstractions."
+    },
+    {
+      "id": "verdict",
+      "needs": [
+        "stdin",
+        "code-review",
+        "prevention"
+      ],
+      "prompt": "Compare both assessments against supplied acceptance criteria and run logs. Return a review advisory with blockers first, supporting evidence per criterion, missing checks, and one prevention action. Recommend pass only for fully supported criteria. Never approve or modify the queue."
+    }
+  ]
+}

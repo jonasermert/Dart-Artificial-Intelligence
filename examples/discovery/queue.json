@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "issues": [
+    {
+      "id": "offset",
+      "title": "Apply the new offset and retire the legacy implementation",
+      "acceptance": "Return two from value(). Move lib/old.dart unchanged to lib/nested/new.dart and update its caller. Delete the unused lib/dead.dart. Replace oldlib with newlib ^1.0.0, use its offset constant and update dev dependency helper to ^2.0.0. Add a regression assertion to check.dart with the message need offset.",
+      "priority": 1,
+      "needs": []
+    }
+  ],
+  "events": []
+}
