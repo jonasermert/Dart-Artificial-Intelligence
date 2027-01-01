@@ -1,4 +1,4 @@
-import '../../desktop/lib/word_triples.dart';
+import '../../desktop/lib/knowledge/word_triples.dart';
 
 void check(bool ok, String context) {
   if (!ok) throw StateError(context);

@@ -3,8 +3,8 @@ import 'dart:io';
 
 import '../../tool/fixtures/delivery_eval_fixture.dart';
 
-import '../../desktop/lib/autonomous.dart';
-import '../../desktop/lib/delivery_engine.dart';
+import '../../desktop/lib/delivery/autonomous.dart';
+import '../../cli/delivery/delivery_engine.dart';
 
 void check(bool value, String detail) {
   if (!value) throw Exception(detail);

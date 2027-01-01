@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import '../../desktop/lib/autonomous.dart';
-import '../../desktop/lib/feature_worker.dart';
+import '../../desktop/lib/delivery/autonomous.dart';
+import '../../desktop/lib/delivery/feature_worker.dart';
 
 void check(bool value) {
   if (!value) throw Exception('Feature invariant failed');

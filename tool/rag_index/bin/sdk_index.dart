@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
-import '../../../desktop/lib/autonomous.dart' show dartPath;
+import '../../../desktop/lib/delivery/autonomous.dart' show dartPath;
 
-import '../../../desktop/lib/rag_models.dart';
+import '../../../desktop/lib/retrieval/rag_models.dart';
 import '../lib/persist.dart';
 import '../lib/refresh.dart';
 import '../lib/sdk_graph.dart';

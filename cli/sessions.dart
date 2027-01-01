@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../desktop/lib/core.dart';
+import '../desktop/lib/core/core.dart';
 
 const sessionHelp = '''dai sessions list [--json]
 dai sessions show NAME [--limit 1..200] [--json]

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import '../desktop/lib/core.dart';
+import '../desktop/lib/core/core.dart';
 
 class Jobs extends Store {
   Jobs(super.home);

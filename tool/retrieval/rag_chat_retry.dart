@@ -1,4 +1,4 @@
-import '../../desktop/lib/delivery_support.dart' show TransientModelError;
+import '../../desktop/lib/delivery/delivery_support.dart' show TransientModelError;
 
 /// Replay only explicit rejections of read-only retrieval chat requests.
 /// Leave scheduling to the caller if the server provided Retry-After.

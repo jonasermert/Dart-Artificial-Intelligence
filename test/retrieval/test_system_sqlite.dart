@@ -1,4 +1,4 @@
-import '../../desktop/lib/rag_models.dart' show unitVector;
+import '../../desktop/lib/retrieval/rag_models.dart' show unitVector;
 
 import 'dart:convert';
 

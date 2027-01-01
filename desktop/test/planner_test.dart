@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:dai_desktop/knowledge_page.dart';
+import 'package:dai_desktop/knowledge/knowledge_page.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

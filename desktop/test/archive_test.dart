@@ -1,8 +1,8 @@
 import 'dart:io';
 
-import 'package:dai_desktop/chat.dart';
-import 'package:dai_desktop/core.dart';
-import 'package:dai_desktop/archive_dialog.dart';
+import 'package:dai_desktop/chat/chat.dart';
+import 'package:dai_desktop/core/core.dart';
+import 'package:dai_desktop/chat/archive_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import '../../desktop/lib/knowledge.dart';
+import '../../desktop/lib/knowledge/knowledge.dart';
 
 void check(bool value) {
   if (!value) throw StateError('Unexpected research result.');

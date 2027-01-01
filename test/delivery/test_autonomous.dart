@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/autonomous.dart';
-import '../../desktop/lib/delivery.dart';
+import '../../desktop/lib/delivery/autonomous.dart';
+import '../../desktop/lib/delivery/delivery.dart';
 
 void check(bool ok) {
   if (!ok) throw StateError('Check failed.');

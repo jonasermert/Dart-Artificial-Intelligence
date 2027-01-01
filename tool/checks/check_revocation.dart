@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import '../../desktop/lib/github_client.dart';
-import '../../desktop/lib/core.dart' show clean;
+import '../../desktop/lib/github/github_client.dart';
+import '../../desktop/lib/core/core.dart' show clean;
 
 /// Check only. The operator controls the disposable installation in GitHub.
 Future<void> verifyRevocation(

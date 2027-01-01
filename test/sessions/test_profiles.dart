@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/chat_profile.dart';
+import '../../desktop/lib/chat/chat_profile.dart';
 
 void check(bool value) {
   if (!value) throw StateError('Profile check failed');

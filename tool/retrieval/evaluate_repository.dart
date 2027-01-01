@@ -2,33 +2,33 @@ import 'retrieval_history.dart';
 
 import 'dart:math' as math;
 
-import '../../desktop/lib/code_rag.dart' show RetrievalTrace;
+import '../../desktop/lib/retrieval/code_rag.dart' show RetrievalTrace;
 
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/autonomous.dart';
-import '../../desktop/lib/rag_runtime.dart';
+import '../../desktop/lib/delivery/autonomous.dart';
+import '../../desktop/lib/retrieval/rag_runtime.dart';
 import 'rag_chat_retry.dart';
 
-const corpus = [
-  'archive',
-  'autonomous',
-  'code_rag',
-  'core',
-  'delivery',
-  'discovery',
-  'edits',
-  'extensions',
-  'feature_worker',
-  'providers',
-  'rag_models',
-  'rag_runtime',
-  'storage',
-  'delivery_engine',
-  'worker_runtime',
-  'workflow',
-];
+const corpus = {
+  'archive': 'desktop/lib/core/archive.dart',
+  'autonomous': 'desktop/lib/delivery/autonomous.dart',
+  'code_rag': 'desktop/lib/retrieval/code_rag.dart',
+  'core': 'desktop/lib/core/core.dart',
+  'delivery': 'desktop/lib/delivery/delivery.dart',
+  'discovery': 'desktop/lib/delivery/discovery.dart',
+  'edits': 'desktop/lib/core/edits.dart',
+  'extensions': 'desktop/lib/core/extensions.dart',
+  'feature_worker': 'desktop/lib/delivery/feature_worker.dart',
+  'providers': 'desktop/lib/core/providers.dart',
+  'rag_models': 'desktop/lib/retrieval/rag_models.dart',
+  'rag_runtime': 'desktop/lib/retrieval/rag_runtime.dart',
+  'storage': 'desktop/lib/core/storage.dart',
+  'delivery_engine': 'cli/delivery/delivery_engine.dart',
+  'worker_runtime': 'cli/delivery/worker_runtime.dart',
+  'workflow': 'desktop/lib/workflows/workflow.dart',
+};
 
 // Labels stay outside both the model input and the index.
 const tasks = <String, List<String>>{
@@ -96,8 +96,7 @@ Future<void> evaluateRepository(List<String> args, {AskWorker? live}) async {
   final cases = hold ? validationTasks : tasks;
   final sha = git(['rev-parse', '--verify', 'HEAD']).trim();
   final files = <String, String>{};
-  for (final name in corpus) {
-    final path = 'desktop/lib/$name.dart';
+  for (final path in corpus.values) {
     final entry = git(['ls-tree', sha, '--', path]);
     if (!entry.startsWith('100644 blob '))
       throw StateError('Missing regular file $path');
@@ -121,7 +120,7 @@ Future<void> evaluateRepository(List<String> args, {AskWorker? live}) async {
   final times = <int>[];
   var corrections = 0, rejections = 0, empty = 0, retries = 0;
   for (final e in cases.entries) {
-    final expected = e.value.map((s) => 'desktop/lib/$s.dart').toSet();
+    final expected = e.value.map((name) => corpus[name]!).toSet();
     final start = watch.elapsedMilliseconds;
     var requests = 0;
     var taskRetries = 0;

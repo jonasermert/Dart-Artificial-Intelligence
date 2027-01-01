@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import '../check.dart' show check;
-import '../../desktop/lib/knowledge.dart';
+import '../../desktop/lib/knowledge/knowledge.dart';
 
 void reject(void Function() work) {
   try {

@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import '../../desktop/lib/delivery_engine.dart';
-import '../../desktop/lib/autonomous.dart';
+import '../../cli/delivery/delivery_engine.dart';
+import '../../desktop/lib/delivery/autonomous.dart';
 import '../../tool/checks/docker_readiness.dart';
 
 /// Exercise the production sandbox with fixed code and an existing local image.

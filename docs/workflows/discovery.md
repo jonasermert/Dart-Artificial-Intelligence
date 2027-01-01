@@ -131,7 +131,7 @@ dart tool/retrieval/evaluate_live_rag.dart
 dart tool/retrieval/evaluate_live_rag.dart --holdout
 ```
 
-Both modes read 16 explicitly listed files under desktop/lib at the same HEAD per run, including files beyond normal delivery scope. Review that list before sending code to model endpoints. These benchmarks exercise retrieval, without executing generated edits, writing queue state or publishing. Each JSON report includes the commit, timings, misses, request counts and top three files. The gate requires macro recall at least 0.80 and mean reciprocal rank at least 0.60. Compare the same commit and model versions. Do not treat development scores used for tuning as independent estimates.
+Both modes read 16 explicitly listed files under `desktop/lib/` and `cli/delivery/` at the same HEAD per run, including files beyond normal delivery scope. Review that list before sending code to model endpoints. These benchmarks exercise retrieval, without executing generated edits, writing queue state or publishing. Each JSON report includes the commit, timings, misses, request counts and top three files. The gate requires macro recall at least 0.80 and mean reciprocal rank at least 0.60. Compare the same commit and model versions. Do not treat development scores used for tuning as independent estimates.
 
 The score-weighted reciprocal rank fusion scales each channel by its strongest match. Local co-occurrence vectors have lower weight than lexical matches. Ollama vectors get full weight. Graph expansion keeps the strongest incoming contribution instead of accumulating votes for frequently imported files.
 

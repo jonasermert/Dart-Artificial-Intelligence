@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import '../../desktop/lib/code_rag.dart';
-import '../../desktop/lib/discovery.dart';
+import '../../desktop/lib/retrieval/code_rag.dart';
+import '../../desktop/lib/delivery/discovery.dart';
 
 void check(bool value, String reason) {
   if (!value) throw StateError(reason);

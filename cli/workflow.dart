@@ -1,1 +1,1 @@
-export '../desktop/lib/workflow.dart';
+export '../desktop/lib/workflows/workflow.dart';

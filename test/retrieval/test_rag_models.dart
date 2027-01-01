@@ -3,9 +3,9 @@ import 'dart:io';
 
 import 'test_sdk_graph.dart' show graphFixture, checkGraph;
 
-import '../../desktop/lib/code_rag.dart';
-import '../../desktop/lib/rag_models.dart';
-import '../../desktop/lib/rag_runtime.dart';
+import '../../desktop/lib/retrieval/code_rag.dart';
+import '../../desktop/lib/retrieval/rag_models.dart';
+import '../../desktop/lib/retrieval/rag_runtime.dart';
 
 void check(bool valid, String reason) {
   if (!valid) throw StateError(reason);

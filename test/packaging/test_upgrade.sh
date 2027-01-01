@@ -11,7 +11,7 @@ export HOME="$work/home" GH_CONFIG_DIR="$work/config" XDG_DATA_HOME="$work/data"
 export GH_NO_UPDATE_NOTIFIER=1 GH_TOKEN=offline-test
 mkdir -p "$HOME" "$work/old/desktop/lib"
 cp "$previous"/*.dart "$previous"/pubspec.* "$work/old/"
-cp "$previous"/desktop/lib/*.dart "$work/old/desktop/lib/"
+cp -R "$previous/desktop/lib/." "$work/old/desktop/lib/"
 mkdir "$work/old/tool"
 cp "$previous/tool/gh.sh" "$work/old/tool/"
 (

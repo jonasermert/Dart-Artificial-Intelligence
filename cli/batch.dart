@@ -3,7 +3,7 @@ import 'package:crypto/crypto.dart';
 import 'dart:convert';
 import 'dart:io';
 
-import '../desktop/lib/core.dart';
+import '../desktop/lib/core/core.dart';
 import 'workflow.dart';
 
 List<Json> readCases(String path, {void Function(Json)? validate}) {

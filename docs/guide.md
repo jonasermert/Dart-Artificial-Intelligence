@@ -585,7 +585,7 @@ For IntelliJ IDEA, install the standalone CLI first. Follow the [plugin instruct
 
 ### Core classes
 
-The CLI and desktop client share the [Agent](../desktop/lib/core.dart). A caller supplies the model, optional file root, write flag and confirmation callback. The same callback can read a terminal response or display a Flutter dialog.
+The CLI and desktop client share the [Agent](../desktop/lib/core/core.dart). A caller supplies the model, optional file root, write flag and confirmation callback. The same callback can read a terminal response or display a Flutter dialog.
 
 ```mermaid
 classDiagram
@@ -768,9 +768,14 @@ Follow the [release checklist](versions/v5.md) before distribution. The [manual 
 | Path | Responsibility |
 |---|---|
 | [agent.dart](../agent.dart) · [jobs.dart](../cli/jobs.dart) | CLI argument handling, chat and scheduling |
-| [desktop/lib](../desktop/lib) | Shared agent, provider adapters, storage, tools and Flutter UI |
+| [desktop/lib/main.dart](../desktop/lib/main.dart) | Flutter entry point and theme |
+| [Core](../desktop/lib/core/) · [Chat](../desktop/lib/chat/) · [GitHub](../desktop/lib/github/) | Shared agent, storage, sessions, model connections and project selection |
+| [Knowledge](../desktop/lib/knowledge/) · [Retrieval](../desktop/lib/retrieval/) | Document collections, code search and project memory |
+| [Planning](../desktop/lib/planning/) · [Prompts](../desktop/lib/prompts/) | Agenda, journal and reusable prompts |
+| [Workflows](../desktop/lib/workflows/) · [Delivery](../desktop/lib/delivery/) | Workflow execution, task planning and worker support |
+| [CLI delivery](../cli/delivery/) | Host-side execution, isolated workers and publication checks |
 | [flutter_ai.dart](../cli/flutter_ai.dart) · [examples](../examples) | Dart MCP startup, skill discovery and sample plugins |
-| [github_app.dart](../cli/github_app.dart) · [GitHub client](../desktop/lib/github_client.dart) | App commands, device authorization and repository selection |
+| [github_app.dart](../cli/github_app.dart) · [GitHub client](../desktop/lib/github/github_client.dart) | App commands, device authorization and repository selection |
 | [automation](../automation) | Signed webhook receiver, review queue and publication controls |
 | [intellij](../intellij) | Java source and plugin build guide |
 | [site](../site) | Static product preview. Open `site/index.html` locally. |

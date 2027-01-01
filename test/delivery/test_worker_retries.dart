@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/delivery_support.dart';
-import '../../desktop/lib/worker_runtime.dart' show workerRequest;
+import '../../desktop/lib/delivery/delivery_support.dart';
+import '../../cli/delivery/worker_runtime.dart' show workerRequest;
 
 /// Exercise the SDK-only worker transport and its retry boundary.
 Future<void> main() async {

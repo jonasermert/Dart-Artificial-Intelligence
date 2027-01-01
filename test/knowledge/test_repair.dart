@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import '../../desktop/lib/links.dart';
-import '../../desktop/lib/repair.dart';
+import '../../desktop/lib/knowledge/links.dart';
+import '../../desktop/lib/knowledge/repair.dart';
 import '../prompts/test_prompt.dart' show check, reject;
 
 void main() {

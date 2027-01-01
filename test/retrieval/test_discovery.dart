@@ -1,5 +1,5 @@
-import '../../desktop/lib/autonomous.dart';
-import '../../desktop/lib/discovery.dart';
+import '../../desktop/lib/delivery/autonomous.dart';
+import '../../desktop/lib/delivery/discovery.dart';
 
 void check(bool value) {
   if (!value) throw Exception('Discovery invariant failed');

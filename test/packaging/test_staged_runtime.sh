@@ -21,7 +21,7 @@ test -s "$root/etc/ssl/certs/ca-certificates.crt"
 test "$(stat -c %a "$root/data/.dai")" = 700
 test "$(stat -c %a "$root/tmp")" = 1777
 # Compile outside the checkout so Dart does not attempt package resolution.
-cp --parents test/retrieval/test_system_sqlite.dart desktop/lib/rag_models.dart \
+cp --parents test/retrieval/test_system_sqlite.dart desktop/lib/retrieval/rag_models.dart \
   tool/rag_index/lib/persist.dart tool/rag_index/lib/refresh.dart \
   tool/rag_index/lib/system_sqlite.dart "$tmp/"
 (cd "$tmp" && dart compile exe test/retrieval/test_system_sqlite.dart -o "$root/probe")

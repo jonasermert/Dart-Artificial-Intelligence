@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/rag_models.dart';
-import '../../desktop/lib/rag_runtime.dart';
+import '../../desktop/lib/retrieval/rag_models.dart';
+import '../../desktop/lib/retrieval/rag_runtime.dart';
 import '../../tool/rag_index/lib/refresh.dart';
 
 /// Exercise process I/O with the production refresh and HTTP clients. Only

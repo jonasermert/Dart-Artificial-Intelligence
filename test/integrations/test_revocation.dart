@@ -1,4 +1,4 @@
-import '../../desktop/lib/github_client.dart';
+import '../../desktop/lib/github/github_client.dart';
 import '../../tool/checks/check_revocation.dart';
 
 Future<void> main() async {

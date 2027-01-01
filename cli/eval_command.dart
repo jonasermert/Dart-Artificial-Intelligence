@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../desktop/lib/ollama_chat.dart';
-import '../desktop/lib/delivery_gate.dart';
-import '../desktop/lib/delivery_support.dart' show deliveryLimits;
+import '../desktop/lib/chat/ollama_chat.dart';
+import 'delivery/delivery_gate.dart';
+import '../desktop/lib/delivery/delivery_support.dart' show deliveryLimits;
 
 import '../packages/dart_evals/lib/dart_evals.dart';
 

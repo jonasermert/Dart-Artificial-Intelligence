@@ -1,4 +1,4 @@
-import '../../desktop/lib/links.dart';
+import '../../desktop/lib/knowledge/links.dart';
 import '../prompts/test_prompt.dart' show check, reject;
 
 void main() {

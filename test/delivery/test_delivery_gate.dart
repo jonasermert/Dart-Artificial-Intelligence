@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/autonomous.dart';
-import '../../desktop/lib/delivery_gate.dart';
-import '../../desktop/lib/delivery_support.dart';
+import '../../desktop/lib/delivery/autonomous.dart';
+import '../../cli/delivery/delivery_gate.dart';
+import '../../desktop/lib/delivery/delivery_support.dart';
 import '../../tool/fixtures/delivery_eval_fixture.dart';
 
 void check(bool value, String message) {

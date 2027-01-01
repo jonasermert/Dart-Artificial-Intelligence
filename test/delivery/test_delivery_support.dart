@@ -1,8 +1,8 @@
 import 'dart:io';
 import 'dart:convert';
 
-import '../../desktop/lib/delivery_support.dart';
-import '../../desktop/lib/autonomous.dart';
+import '../../desktop/lib/delivery/delivery_support.dart';
+import '../../desktop/lib/delivery/autonomous.dart';
 
 void check(bool ok) {
   if (!ok) throw StateError('Unexpected delivery state');

@@ -8,7 +8,7 @@ From the repository root with dependencies installed:
 
 ```sh
 dart pub get
-dart analyze agent.dart desktop/lib/knowledge.dart desktop/lib/word_triples.dart test/knowledge/test_collection_workflow.dart
+dart analyze agent.dart desktop/lib/knowledge/knowledge.dart desktop/lib/knowledge/word_triples.dart test/knowledge/test_collection_workflow.dart
 dart compile exe agent.dart -o dai-check
 dart test/knowledge/test_collection_workflow.dart ./dai-check
 dart test/knowledge/test_knowledge.dart

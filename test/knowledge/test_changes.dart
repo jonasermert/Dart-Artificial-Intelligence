@@ -1,5 +1,5 @@
-import '../../desktop/lib/prompt_template.dart';
-import '../../desktop/lib/changes.dart';
+import '../../desktop/lib/prompts/prompt_template.dart';
+import '../../desktop/lib/knowledge/changes.dart';
 import '../prompts/test_prompt.dart' show check, reject;
 
 Future<void> main() async {

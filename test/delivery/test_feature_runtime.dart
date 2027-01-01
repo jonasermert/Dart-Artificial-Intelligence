@@ -3,9 +3,9 @@ import 'dart:io';
 
 import '../../tool/fixtures/delivery_eval_fixture.dart';
 
-import '../../desktop/lib/autonomous.dart';
-import '../../desktop/lib/feature_worker.dart';
-import '../../desktop/lib/worker_runtime.dart';
+import '../../desktop/lib/delivery/autonomous.dart';
+import '../../desktop/lib/delivery/feature_worker.dart';
+import '../../cli/delivery/worker_runtime.dart';
 
 void check(bool valid, String what) {
   if (!valid) throw Exception(what);

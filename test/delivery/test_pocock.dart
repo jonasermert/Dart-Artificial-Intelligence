@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/workflow.dart';
-import '../../desktop/lib/delivery.dart';
+import '../../desktop/lib/workflows/workflow.dart';
+import '../../desktop/lib/delivery/delivery.dart';
 
 Future<void> main() async {
   final temp = Directory.systemTemp.createTempSync('pocock-');

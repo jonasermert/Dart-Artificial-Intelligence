@@ -1,7 +1,7 @@
-import '../../desktop/lib/prompt_batch.dart';
-import '../../desktop/lib/prompt_template.dart';
-import '../../desktop/lib/agenda.dart';
-import '../../desktop/lib/planner.dart';
+import '../../desktop/lib/prompts/prompt_batch.dart';
+import '../../desktop/lib/prompts/prompt_template.dart';
+import '../../desktop/lib/planning/agenda.dart';
+import '../../desktop/lib/planning/planner.dart';
 import '../prompts/test_prompt.dart' show check, reject;
 
 void main() {

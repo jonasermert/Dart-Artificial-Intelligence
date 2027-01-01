@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import '../../desktop/lib/project_memory.dart';
-import '../../desktop/lib/discovery.dart';
+import '../../desktop/lib/retrieval/project_memory.dart';
+import '../../desktop/lib/delivery/discovery.dart';
 
 void check(bool v) {
   if (!v) throw StateError('Memory invariant failed');

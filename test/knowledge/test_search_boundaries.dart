@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/knowledge.dart';
+import '../../desktop/lib/knowledge/knowledge.dart';
 
 void check(bool ok, String context) {
   if (!ok) throw StateError(context);

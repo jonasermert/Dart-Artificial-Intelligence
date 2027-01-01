@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import '../desktop/lib/core.dart';
-import '../desktop/lib/github_client.dart';
-export '../desktop/lib/github_client.dart';
+import '../desktop/lib/core/core.dart';
+import '../desktop/lib/github/github_client.dart';
+export '../desktop/lib/github/github_client.dart';
 
 const appHelp = '''
 dai app register HTTPS-HOMEPAGE   Privaten Registrierungslink erzeugen

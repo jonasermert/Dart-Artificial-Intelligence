@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/prompt_batch.dart';
-import '../../desktop/lib/prompt_template.dart';
+import '../../desktop/lib/prompts/prompt_batch.dart';
+import '../../desktop/lib/prompts/prompt_template.dart';
 import 'test_prompt.dart' show check, reject;
 
 Future<void> main() async {

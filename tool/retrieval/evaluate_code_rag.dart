@@ -2,8 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import '../../desktop/lib/autonomous.dart';
-import '../../desktop/lib/code_rag.dart';
+import '../../desktop/lib/delivery/autonomous.dart';
+import '../../desktop/lib/retrieval/code_rag.dart';
 
 /// Compare the first search with graph expansion and scripted refinements.
 /// Exit 1 for a quality regression, 2 for an invalid input.

@@ -1,5 +1,5 @@
-import '../../desktop/lib/autonomous.dart' show dartPath;
-import '../../desktop/lib/code_rag.dart';
+import '../../desktop/lib/delivery/autonomous.dart' show dartPath;
+import '../../desktop/lib/retrieval/code_rag.dart';
 import '../../tool/rag_index/lib/sdk_graph.dart';
 
 const graphFixture = {

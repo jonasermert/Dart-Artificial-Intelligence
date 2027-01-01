@@ -19,7 +19,7 @@ Future<void> main(List<String> args) async {
     switch (req.uri.path) {
       case '/api/embed':
         final texts = body['input'] as List;
-        final doc = texts.first.startsWith('desktop/lib/');
+        final doc = corpus.containsValue(texts.first.split('\n').first);
         if (doc) {
           chunks += texts.length;
           documents.addAll(
@@ -90,9 +90,7 @@ Future<void> main(List<String> args) async {
       if (report['results'].length != count ||
           report['files'] != corpus.length ||
           documents.length != corpus.length ||
-          !corpus.every(
-            (name) => documents.contains('desktop/lib/$name.dart'),
-          ) ||
+          !documents.containsAll(corpus.values) ||
           report['mode'] != 'live' ||
           report['suite'] != (hold ? 'holdout' : 'development') ||
           (hold ? chunks != 0 : chunks <= corpus.length) ||

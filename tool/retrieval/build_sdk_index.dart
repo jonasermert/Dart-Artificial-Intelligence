@@ -8,8 +8,8 @@ Future<void> main(List<String> args) async {
   final stage = Directory.systemTemp.createTempSync('dai-sdk-build-');
   try {
     for (final path in [
-      'desktop/lib/autonomous.dart',
-      'desktop/lib/rag_models.dart',
+      'desktop/lib/delivery/autonomous.dart',
+      'desktop/lib/retrieval/rag_models.dart',
       'tool/rag_index/bin/sdk_index.dart',
       for (final name in ['persist', 'refresh', 'sdk_graph', 'system_sqlite'])
         'tool/rag_index/lib/$name.dart',

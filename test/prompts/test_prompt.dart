@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/prompt_template.dart';
+import '../../desktop/lib/prompts/prompt_template.dart';
 
 void check(bool value) {
   if (!value) throw StateError('Unexpected prompt result.');

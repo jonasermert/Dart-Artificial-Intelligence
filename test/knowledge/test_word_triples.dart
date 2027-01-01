@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
 
-import '../../desktop/lib/word_triples.dart';
+import '../../desktop/lib/knowledge/word_triples.dart';
 
 void expect(bool ok, String message) {
   if (!ok) throw StateError(message);

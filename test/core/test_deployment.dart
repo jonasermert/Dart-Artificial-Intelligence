@@ -6,7 +6,7 @@ import 'package:crypto/crypto.dart';
 import '../check.dart' show check;
 import '../../cli/deployment.dart';
 import '../../cli/jobs.dart';
-import '../../desktop/lib/core.dart';
+import '../../desktop/lib/core/core.dart';
 
 void reject(void Function() work) {
   try {

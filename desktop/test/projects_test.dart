@@ -1,5 +1,5 @@
-import 'package:dai_desktop/github_client.dart';
-import 'package:dai_desktop/projects.dart';
+import 'package:dai_desktop/github/github_client.dart';
+import 'package:dai_desktop/github/projects.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 

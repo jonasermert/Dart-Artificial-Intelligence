@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/delivery.dart';
+import '../../desktop/lib/delivery/delivery.dart';
 
 void main() {
   final dir = Directory.systemTemp.createTempSync('delivery-');

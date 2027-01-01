@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/knowledge.dart';
+import '../../desktop/lib/knowledge/knowledge.dart';
 import '../prompts/test_prompt.dart' show check, reject;
 
 Future<void> main() async {

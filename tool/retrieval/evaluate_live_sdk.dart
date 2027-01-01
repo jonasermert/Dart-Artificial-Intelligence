@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/code_rag.dart';
-import '../../desktop/lib/ollama_chat.dart';
-import '../../desktop/lib/rag_models.dart';
+import '../../desktop/lib/retrieval/code_rag.dart';
+import '../../desktop/lib/chat/ollama_chat.dart';
+import '../../desktop/lib/retrieval/rag_models.dart';
 import 'evaluate_repository.dart';
 
 Future<void> main(List<String> args) async {

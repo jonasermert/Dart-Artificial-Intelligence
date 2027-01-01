@@ -3,7 +3,7 @@ import 'dart:io';
 
 import 'package:crypto/crypto.dart';
 
-import '../../desktop/lib/word_triples.dart';
+import '../../desktop/lib/knowledge/word_triples.dart';
 
 /// Isolate grouping cost from reading and indexing the collection.
 void main(List<String> args) {

@@ -1,4 +1,4 @@
-import '../../desktop/lib/core.dart' show Json;
+import '../../desktop/lib/core/core.dart' show Json;
 
 import 'dart:convert';
 import 'dart:io';

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import 'chat.dart';
+import 'chat/chat.dart';
 
 void main() => runApp(const DaiApp());
 

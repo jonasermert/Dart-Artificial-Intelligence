@@ -1,7 +1,7 @@
 import 'dart:io';
 
-import '../../desktop/lib/capture.dart';
-import '../../desktop/lib/journal.dart';
+import '../../desktop/lib/planning/capture.dart';
+import '../../desktop/lib/planning/journal.dart';
 import '../prompts/test_prompt.dart' show check, reject;
 
 void main() {

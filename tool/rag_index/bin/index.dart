@@ -8,7 +8,7 @@ import 'package:crypto/crypto.dart';
 import 'package:sqlite3/open.dart';
 import 'package:sqlite3/sqlite3.dart';
 
-import '../../../desktop/lib/rag_models.dart';
+import '../../../desktop/lib/retrieval/rag_models.dart';
 import '../lib/persist.dart';
 import '../lib/refresh.dart';
 

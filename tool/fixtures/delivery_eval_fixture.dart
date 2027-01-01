@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import '../../desktop/lib/delivery_gate.dart';
+import '../../cli/delivery/delivery_gate.dart';
 import '../../packages/dart_evals/lib/dart_evals.dart';
 
 /// Synthetic votes and model responses for isolated smoke tests only.

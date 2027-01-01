@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
-import '../../desktop/lib/project_memory.dart';
+import '../../desktop/lib/retrieval/project_memory.dart';
 
 /// Run a freshly compiled CLI outside the checkout with synthetic data only.
 /// No model, Docker daemon or GitHub account is needed for these commands.

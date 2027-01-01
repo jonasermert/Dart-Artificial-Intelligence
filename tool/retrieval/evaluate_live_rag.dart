@@ -1,4 +1,4 @@
-import '../../desktop/lib/worker_runtime.dart' show askOllama;
+import '../../cli/delivery/worker_runtime.dart' show askOllama;
 import 'evaluate_repository.dart' show evaluateRepository;
 
 Future<void> main(List<String> args) =>
