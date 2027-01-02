@@ -1,7 +1,10 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'prp.dart';
+
 const deliveryHelp = '''dai delivery init DRAFT
+dai delivery prp PLAN.json
 dai delivery next FILE
 dai delivery ready FILE
 dai delivery record FILE ID ACTION ACTOR EVIDENCE
@@ -78,7 +81,8 @@ class _Issue {
 String deliveryCommand(List<String> args) {
   if (args.length == 1 && args.first == '--help') return deliveryHelp;
   final readyOnly = args.length == 2 && args.first == "ready";
-  final init = args.length == 2 && args.first == 'init';
+  final prp = args.length == 2 && args.first == 'prp';
+  final init = prp || (args.length == 2 && args.first == 'init');
   final record = args.length == 6 && args.first == 'record';
   if (!readyOnly &&
       !record &&
@@ -96,7 +100,8 @@ String deliveryCommand(List<String> args) {
   try {
     final bytes = file.readSync(_limit + 1);
     if (bytes.length > _limit) _invalid('Queue exceeds 64 KiB.');
-    data = jsonDecode(utf8.decode(bytes));
+    final decoded = jsonDecode(utf8.decode(bytes));
+    data = prp ? compilePrp(decoded) : decoded;
   } finally {
     file.closeSync();
   }
@@ -111,13 +116,14 @@ String deliveryCommand(List<String> args) {
   final issues = <String, _Issue>{};
   for (final row in data['issues'] as List) {
     if (row is! _Map ||
-        row.length != 5 ||
+        row.length != (row.containsKey('prp') ? 6 : 5) ||
         row['needs'] is! List ||
         row['priority'] is! int ||
         row['priority'] < 1 ||
         row['priority'] > 5) {
       _invalid('Invalid issue fields or priority.');
     }
+    if (row.containsKey('prp')) validatePrp(row['prp']);
     final id = _field(row['id'], id: true);
     _field(row['title']);
     _field(row['acceptance']);

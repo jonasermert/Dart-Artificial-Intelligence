@@ -509,6 +509,14 @@ Future<String> runDelivery(
         (await _ok(call, 'git', ['rev-parse', '--show-prefix'])).isNotEmpty) {
       throw StateError('Run at the root of a SHA-1 Git checkout.');
     }
+    for (final issue in ready) {
+      final context = issue['prp'];
+      if (context != null &&
+          (context['repository'] != spec['repository'] ||
+              context['commit'] != sha)) {
+        throw StateError('PRP target changed for ${issue['id']}. Review the order against the current repository and HEAD.');
+      }
+    }
     final limits = deliveryLimits();
     final session = DeliverySession(
       dir: checkpoint ? Directory(args.last).absolute : null,
