@@ -1,0 +1,26 @@
+{
+  "schema": "delivery.prp.v1",
+  "repository": "example/project",
+  "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "issue": "5",
+  "orderHash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+  "goal": "Keep the counter non-negative.",
+  "scope": "Counter and regression checks only.",
+  "criteria": "Clamp negatives and preserve positive counts.",
+  "limits": "Keep the public API.",
+  "tests": "Exercise negative, zero and positive counts.",
+  "example": "Use the existing positive assertion in check.dart.",
+  "documentation": "The counter contract defines zero as the minimum.",
+  "slices": [
+    {
+      "id": "count",
+      "title": "Prevent negative counts",
+      "priority": 1,
+      "needs": [],
+      "behavior": "count(-1) returns zero.",
+      "red": "Expect negative count from the failing assertion.",
+      "green": "Clamp only negative values.",
+      "refactor": "Keep the boundary simple and rerun all counter cases."
+    }
+  ]
+}

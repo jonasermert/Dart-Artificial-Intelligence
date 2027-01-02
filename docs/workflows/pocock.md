@@ -47,6 +47,8 @@ dart agent.dart delivery init "$work/draft.json" > "$work/state.json" &&
   dart agent.dart delivery next "$work/state.json"
 ```
 
+For example-driven planning and Software Factory orders, use the [PRP workflow](prp.md) instead of the direct PRD-to-issues step.
+
 ## Optional autonomous execution
 
 After validating the queue, follow [autonomous delivery](autonomous.md) to delegate the test, implementation, cleanup and review. Use the manual instructions below when you want to run individual steps yourself.

@@ -40,6 +40,8 @@ Run `dai` without a prompt for interactive chat. Type `/exit` to quit.
 
 ## GitHub integration
 
+[Prepare a reviewed implementation plan](docs/workflows/prp.md) from a Software Factory work order or local brief.
+
 [Connect a GitHub App](docs/workflows/github-app.md) to inspect issues and pull requests in selected repositories. For [autonomous delivery](docs/workflows/autonomous.md), dai checks the model against a baseline, tests the patch in a sandbox and reviews the changes. A failed mandatory check blocks draft creation. A human reviews the draft before merge.
 
 ## Explore the project

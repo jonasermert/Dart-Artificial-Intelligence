@@ -32,6 +32,7 @@ Future<void> main() async {
   try {
     for (final name in [
       "grill-me",
+      "generate-prp",
       "write-a-prd",
       "prd-to-issues",
       "tdd",
@@ -48,11 +49,21 @@ Future<void> main() async {
         origin: origin,
         model: 'fixture',
         json: false,
-        maxRequests: name == 'code-review' ? 3 : 1,
+        maxRequests: ['generate-prp', 'code-review'].contains(name) ? 3 : 1,
         input: Stream.value(utf8.encode('brief')),
       );
-      check(requests.length == (name == 'code-review' ? 3 : 1));
+      check(
+        requests.length ==
+            (['generate-prp', 'code-review'].contains(name) ? 3 : 1),
+      );
       check(requests.every((r) => r['inputs']['stdin'] == 'brief'));
+      if (name == 'generate-prp') {
+        final inputs = requests.last['inputs'];
+        check(
+          inputs['context'] == 'advice' && inputs['validation'] == 'advice',
+        );
+        check(requests.take(2).every((r) => r['inputs'].length == 1));
+      }
       if (name == 'code-review') {
         final inputs = requests.last['inputs'];
         check(
@@ -71,7 +82,7 @@ Future<void> main() async {
         );
       }
     }
-    print('All ten workflows and queue handoff passed.');
+    print('All eleven workflows and queue handoff passed.');
   } finally {
     await server.close(force: true);
     temp.deleteSync(recursive: true);

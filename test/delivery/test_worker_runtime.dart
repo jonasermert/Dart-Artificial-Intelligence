@@ -4,6 +4,7 @@ import 'dart:io';
 import '../../tool/fixtures/delivery_eval_fixture.dart';
 
 import '../../desktop/lib/delivery/autonomous.dart';
+import '../../desktop/lib/delivery/delivery.dart';
 import '../../cli/delivery/delivery_gate.dart';
 import '../../cli/delivery/worker_runtime.dart';
 
@@ -115,6 +116,10 @@ Future<void> main(List<String> args) async {
             (e) => e.value == jsonDecode(messages.last['content'])['task'],
           )
           .key;
+      verify(
+        messages.last['content'].contains('Keep the public API.'),
+        'Missing PRP boundaries',
+      );
       roles.add(role);
       final reply = role == 'reviewer'
           ? {'pass': true, 'reason': 'Both cases covered'}
@@ -265,6 +270,13 @@ Future<void> main(List<String> args) async {
       ask: live ? askOllama : (role, input) => workerRequest(role, input, url),
     );
     final queue = File('queue.json');
+    if (!live) {
+      final plan = jsonDecode(
+        File('${start.path}/examples/pocock/plan.json').readAsStringSync(),
+      )..['commit'] = sha;
+      File('plan.json').writeAsStringSync(jsonEncode(plan));
+      queue.writeAsStringSync(deliveryCommand(['prp', 'plan.json']));
+    }
     final initial = queue.readAsStringSync();
     if (!liveGate) await run(false);
     verify(
